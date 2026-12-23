@@ -1,10 +1,10 @@
 # Wordpress-Docker-Server
 
-H2-Evo is the first site in this repository. The project keeps the hosted WordPress review separate from an optional Docker environment for Elementor development. A Git push does not deploy to WordPress.
+H2-Evo is the first site in this repository. [Production deployment and rollback](hosted/release/README.md) covers the seven live pages and their WordPress Nav menu. Git and Docker are separate from the hosted WordPress deployment.
 
 ## Review the assembled site
 
-Start with the [full review workflow](hosted/site/README.md) for the homepage, Applications, five service pages and three earlier previews with the shared navigation. Use PowerShell 7.5 or later and PHP 8.3 CLI. The first build downloads the existing public media and review fonts.
+The [review workflow](hosted/site/README.md) reproduces the approved inputs locally. The old draft IDs have been retired. Use the [release build](hosted/release/README.md) for production blocks. Use PowerShell 7.5 or later and PHP 8.3 CLI. The first build downloads the existing public media and review fonts.
 
 ```powershell
 .\hosted\Build-Site.ps1

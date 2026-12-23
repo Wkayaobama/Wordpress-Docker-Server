@@ -1,0 +1,37 @@
+/* Preserve the approved Canvas layout. Reset the fallback's last-link styling inside nested groups. */
+#h2v-navigation.h2v-cms .h2v-entry { position:relative; min-width:0 }
+#h2v-navigation.h2v-cms.h2v-nav .h2v-entry a[href] {
+  margin:0; padding:0; color:var(--ink); background:transparent; border:0; border-radius:0;
+  justify-content:flex-start
+}
+#h2v-navigation.h2v-cms.h2v-nav .h2v-entry a[href]:is(:hover,:focus-visible,[aria-current]) { color:var(--action) }
+#h2v-navigation.h2v-cms.h2v-nav .h2v-parent > a[href] { margin-right:36px }
+#h2v-navigation.h2v-cms.h2v-nav .h2v-cta > a[href] {
+  color:white; background:var(--action); padding-inline:22px; border-radius:6px; justify-content:center
+}
+#h2v-navigation.h2v-cms.h2v-nav .h2v-cta > a[href]:is(:hover,:focus-visible) { background:var(--ink); color:white }
+#h2v-navigation .h2v-children { margin:0; padding:0; border:0 }
+#h2v-navigation .h2v-children summary {
+  display:grid; position:absolute; right:0; top:0; place-items:center; width:36px; height:44px;
+  cursor:pointer; color:var(--action); border-radius:6px; list-style:none
+}
+#h2v-navigation .h2v-children summary::-webkit-details-marker { display:none }
+#h2v-navigation .h2v-children summary:focus-visible { outline:3px solid var(--action); outline-offset:1px }
+#h2v-navigation .h2v-children summary:hover { background:var(--paper) }
+#h2v-navigation .h2v-children summary::after {
+  content:""; width:8px; height:8px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg)
+}
+#h2v-navigation .h2v-children[open] summary::after { transform:translateY(2px) rotate(225deg) }
+#h2v-navigation .h2v-submenu {
+  position:absolute; z-index:50; top:calc(100% + 6px); left:-16px; width:200px; background:white;
+  padding:8px 18px; border:1px solid var(--rule); border-radius:10px; box-shadow:0 12px 28px #081e3024
+}
+@media (max-width:999px) {
+  #h2v-navigation.h2v-cms { align-items:start; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #h2v-navigation.h2v-cms .h2v-entry:not(.h2v-cta) { border-bottom:1px solid var(--rule) }
+  #h2v-navigation.h2v-cms .h2v-entry.h2v-cta { grid-column:1/-1; margin-top:8px }
+  #h2v-navigation .h2v-submenu {
+    position:static; width:auto; background:var(--paper); border:0; border-radius:6px;
+    box-shadow:none; padding:0 12px; margin:4px 0 10px
+  }
+}
