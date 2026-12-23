@@ -35,6 +35,29 @@ The saved draft uses the blue palette. At 320 and 390 CSS pixels the catalogue h
 
 The catalogue and detail page title say `KK404 GMG`, but the destination heading says `KK404 GMT`. Preserve the catalogue name for the review and confirm before any editorial change to that page.
 
+## Presentation and services
+
+Build all three review pages with `.\hosted\Build-Sections.ps1`. Pass `-Php` to specify a PHP executable. The script downloads the existing media into the ignored `.local` directory on first use. The two new offline pages use relative media paths, so keep them beside these cached files. The WordPress fragments reference the original assets on the current public domain.
+
+| Review page | Slug | WordPress source | Content |
+| --- | --- | --- | --- |
+| H2-Evo \| Présentation | `presentation-h2-evo` | `.local/presentation.wp.html` | Introduction, two figures and About |
+| H2-Evo \| Esthétique et sport | `esthetique-et-sport` | `.local/services.wp.html` | Treatment video and three sport images |
+
+Use the hosted workflow above with the corresponding draft name, slug and file. A saved page contains a snapshot of the generated markup. Updating a shared PHP function only affects the next build. Rebuild, compare the intended output against each saved revision and update the selected drafts individually. Preserve any manual edits. No global templates or theme files need to change.
+
+### Component ownership
+
+- [Shared PHP](catalogue/components.php) renders the brand, contact action, footer and icons. It also checks the draft wrapper and owns the product card and contact form slot. Only the catalogue embeds Forminator. The two new pages point to the existing contact page.
+- [Section components](sections/components.php) render the three instances of `feature()` from [page data](sections/pages.json). A media slot accepts an image, video or slideshow. The `reverse` option swaps desktop columns and retains text-first mobile order. Both figures use `figure()`.
+- [Shared CSS](catalogue/catalogue.css) supplies the palette, spacing, typography and common controls. [Section CSS](sections/sections.css) adds the two-column layout, figures and media treatments. The builder scopes each copy to the page root.
+
+### Review decisions
+
+The presentation keeps the site's original figures and health claims for layout review. Those claims still need editorial and clinical review before publication. The two short service introductions are draft copy. The sport action uses the existing menu's `/sport-3/` destination. The published homepage sport button currently leads to the beauty page. The video retains native controls and looping, with visitor-initiated playback. The slideshow adds a pause control and displays a still image when reduced motion is requested.
+
+Run `python .\hosted\test_sections.py` after generating the pages. The tests compare shared styles, brand and footer against the catalogue, verify template structure, media, keyboard pause behaviour, responsive order and overflow. On the hosted drafts, confirm one heading at level one, one header and footer, expected links, photo and video rendering, saved block equality and a guest 404. Rollback uses the individual WordPress draft revisions. Keep the live homepage, hero, navigation and published service pages separate.
+
 ## Acceptance tests
 
 With Python, Playwright and Chrome installed, run the offline component checks after the build.

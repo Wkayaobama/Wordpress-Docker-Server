@@ -4,6 +4,28 @@ namespace H2Evo\Catalogue;
 
 const ORIGIN = 'https://www.h2-evo.com';
 
+function draft(string $title, string $slug, string $css, string $markup): array {
+    $payload = "<!-- wp:html -->\n<style>\n" . $css . "\n</style>\n" . $markup . "\n<!-- /wp:html -->";
+    if (preg_match('/<script|data:image|<form[ >]|<iframe|\son\w+\s*=/i',$payload)
+        || substr_count($markup, 'class="h2v-bar"') !== 1
+        || substr_count($markup, 'class="h2v-bottom"') !== 1
+        || substr_count($markup,'<h1') !== 1) {
+        throw new \RuntimeException('Invalid WordPress fragment.');
+    }
+    return [
+        'title'=>$title, 'status'=>'draft', 'slug'=>$slug, 'template'=>'elementor_canvas',
+        'content'=>$payload, 'comment_status'=>'closed', 'ping_status'=>'closed',
+    ];
+}
+
+function saveDraft(string $path, array $draft): void {
+    $json = json_encode($draft, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+    if (file_put_contents($path.'.wp.html', $draft['content']) === false
+        || file_put_contents($path.'.wp.json', $json) === false) {
+        throw new \RuntimeException('Could not write draft files.');
+    }
+}
+
 function esc(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
@@ -53,15 +75,30 @@ function contact(string $form): void { ?>
     </section>
 <?php }
 
-function catalogue(array $models, array $images, string $form): string {
-    ob_start(); ?>
-<div id="h2v-catalogue" lang="fr">
+function pageStart(string $id, bool $inlineContact): void { ?>
+<div id="<?=esc($id)?>" lang="fr">
     <div class="h2v-bar">
         <div class="h2v-frame h2v-row">
             <a class="h2v-brand" href="<?=ORIGIN?>/" aria-label="H2-Evo, accueil"><?=icon('drop')?> H₂-Evo</a>
-            <a class="h2v-jump" href="#contact">Nous contacter <?=icon('down')?></a>
+            <a class="h2v-jump" href="<?=$inlineContact ? '#contact' : ORIGIN.'/contact/'?>">Nous contacter <?=icon($inlineContact ? 'down' : 'arrow')?></a>
         </div>
     </div>
+<?php }
+
+function pageEnd(): void { ?>
+    <div class="h2v-bottom">
+        <div class="h2v-frame h2v-row">
+            <a href="<?=ORIGIN?>/">H₂-Evo · Accueil</a>
+            <a href="<?=ORIGIN?>/privacy-policy/">Confidentialité</a>
+            <a href="<?=ORIGIN?>/terms-of-use/">Conditions</a>
+        </div>
+    </div>
+</div>
+<?php }
+
+function catalogue(array $models, array $images, string $form): string {
+    ob_start();
+    pageStart('h2v-catalogue', true); ?>
     <section class="h2v-models" aria-labelledby="h2v-title">
         <div class="h2v-frame">
             <p class="h2v-kicker">Hydrogène moléculaire</p>
@@ -71,14 +108,7 @@ function catalogue(array $models, array $images, string $form): string {
             </ul>
         </div>
     </section>
-    <?php contact($form); ?>
-    <div class="h2v-bottom">
-        <div class="h2v-frame h2v-row">
-            <a href="<?=ORIGIN?>/">H₂-Evo · Accueil</a>
-            <a href="<?=ORIGIN?>/privacy-policy/">Confidentialité</a>
-            <a href="<?=ORIGIN?>/terms-of-use/">Conditions</a>
-        </div>
-    </div>
-</div>
-<?php return trim(ob_get_clean());
+    <?php contact($form);
+    pageEnd();
+    return trim(ob_get_clean());
 }

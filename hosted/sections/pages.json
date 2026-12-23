@@ -1,0 +1,58 @@
+{
+  "presentation": {
+    "title": "H2-Evo | Présentation",
+    "slug": "presentation-h2-evo",
+    "features": [
+      {
+        "label": "Hydrogène moléculaire",
+        "title": "Rejoignez la prochaine révolution",
+        "intro": "Nous sommes spécialistes dans l’application de l’hydrogène moléculaire pour diverses pathologies.",
+        "link": "/contact/",
+        "action": "Consultation gratuite",
+        "media": "image",
+        "assets": [
+          {"path": "2023/04/test.jpg", "alt": "Illustration d’une cellule, d’un chromosome et d’un brin d’ADN"}
+        ]
+      }
+    ],
+    "facts": [
+      {"value": "120", "caption": "Pathologies traitées"},
+      {"value": "20", "caption": "Années d’expérience"}
+    ],
+    "about": [
+      "Bienvenue sur le site de H2-Evo, pionniers dans la révolution de l’hydrogène moléculaire. Nous offrons des soins de haute qualité pour améliorer votre santé globale et votre apparence physique.",
+      "Nous sommes fiers d’être l’un des rares établissements à proposer l’hydrogène moléculaire comme unique point de vente. Notre générateur d’hydrogène moléculaire de pointe est conçu pour fournir un gaz pur et thérapeutique qui aide à neutraliser les radicaux libres, réduire l’inflammation et améliorer la santé digestive."
+    ]
+  },
+  "services": {
+    "title": "H2-Evo | Esthétique et sport",
+    "slug": "esthetique-et-sport",
+    "features": [
+      {
+        "label": "Nos services · 01",
+        "title": "Thérapies esthétiques",
+        "intro": "Découvrez en vidéo le déroulement d’un soin du visage à l’hydrogène moléculaire.",
+        "link": "/beauty/",
+        "action": "Découvrir les soins",
+        "media": "video",
+        "reverse": true,
+        "assets": [
+          {"path": "2023/07/WhatsApp-Video-2023-07-03-at-21.40.55.mp4", "alt": "Démonstration d’un soin du visage"}
+        ]
+      },
+      {
+        "label": "Nos services · 02",
+        "title": "Excellence sportive",
+        "intro": "Quelle place pour l’hydrogène moléculaire dans la préparation physique et la récupération après l’effort ?",
+        "link": "/sport-3/",
+        "action": "Découvrir l’offre sport",
+        "media": "slides",
+        "assets": [
+          {"path": "2022/05/workout-man-training-5914642.jpg", "alt": "Séance de musculation"},
+          {"path": "2022/03/man-2264825-1-scaled-1.jpg", "alt": "Entraînement sportif"},
+          {"path": "2022/05/swimmer-swim-road-1678307.jpg", "alt": "Nageur dans un bassin"}
+        ]
+      }
+    ]
+  }
+}

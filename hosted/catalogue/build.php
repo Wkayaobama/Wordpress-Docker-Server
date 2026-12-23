@@ -18,16 +18,10 @@ foreach ($models as $entry) {
 }
 if (count($models) !== 4 || count(array_unique(array_column($models,'link'))) !== 4) { throw new \RuntimeException('Expected four unique products.'); }
 $markup = catalogue($models, $images, '[forminator_form id="2395"]');
-$payload = "<!-- wp:html -->\n<style>\n" . $css . "\n</style>\n" . $markup . "\n<!-- /wp:html -->";
-if (substr_count($payload,'[forminator_form') !== 1 || substr_count($payload,'class="h2v-product"') !== 4 || preg_match('/<script|data:image|<form[ >]/i',$payload)) {
+if (substr_count($markup,'[forminator_form') !== 1 || substr_count($markup,'class="h2v-product"') !== 4) {
     throw new \RuntimeException('Review WordPress fragment.');
 }
-file_put_contents($private.'/catalogue.wp.html',$payload);
-file_put_contents($private.'/catalogue.wp.json',json_encode([
-    'title'=>'H2-Evo | Générateurs et contact',
-    'status'=>'draft','slug'=>'gamme-et-contact','template'=>'elementor_canvas',
-    'content'=>$payload,'comment_status'=>'closed','ping_status'=>'closed',
-], JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));
+saveDraft($private.'/catalogue', draft('H2-Evo | Générateurs et contact','gamme-et-contact',$css,$markup));
 $form = '<div class="h2v-sample"><p class="h2v-preview-note">Aperçu du formulaire · Envoi désactivé</p>';
 foreach (['Prénom *','Adresse de messagerie *','Numéro de téléphone','Message'] as $key=>$label) {
     $control = $key===3 ? '<textarea class="forminator-textarea" rows="3" maxlength="180" readonly></textarea>' : '<input class="forminator-input" type="text" readonly>';

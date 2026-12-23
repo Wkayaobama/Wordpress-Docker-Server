@@ -21,6 +21,17 @@ python -m venv .venv
 .\.venv\Scripts\python.exe .\hosted\test_catalogue.py
 ```
 
+## Review the presentation and services pages
+
+The [presentation and service drafts](hosted/README.md#presentation-and-services) share the catalogue's layout and typography. They reuse one reversible text and media component for an illustration, a video and a sport slideshow.
+
+```powershell
+.\hosted\Build-Sections.ps1
+.\.venv\Scripts\python.exe .\hosted\test_sections.py
+Start-Process -FilePath .\.local\presentation.html
+Start-Process -FilePath .\.local\services.html
+```
+
 ## Optional local WordPress environment
 
 Use Docker Desktop in Linux container mode with Docker Compose v2 and PowerShell 7.5 or later. Run the following commands from this directory.
