@@ -14,6 +14,7 @@ PAGES = {
     'wellness': (928, '/wellness/'), 'sport': (872, '/sport-3/'), 'gaming': (2332, '/gaming/')
 }
 CHILDREN = ['Wellness', 'Sport', 'Gaming']
+LOGO = BASE + '/wp-content/uploads/2024/07/Picture3.png'
 
 
 def get_html(path, expected_id):
@@ -40,7 +41,11 @@ def check_page(key):
     assert live.find_previous('style').get_text().strip() == approved.find_previous('style').get_text().strip(), (key, 'style')
     assert [e.get('class') for e in live.find_all(recursive=False)] == [
         e.get('class') for e in approved.find_all(recursive=False)], (key, 'section order')
-    assert [e.get('src') for e in live.select('img,video,source')] == [
+    brand = live.select('.h2v-site-head a.h2v-brand')
+    assert len(brand) == 1 and brand[0]['href'] == BASE + '/' and brand[0].get('aria-label') == 'H2-Evo, accueil'
+    assert len(live.select('img.h2v-logo')) == len(brand[0].select('img')) == 1 and not brand[0].select('svg')
+    assert brand[0].select_one('img.h2v-logo')['src'] == LOGO and brand[0].img['alt'] == ''
+    assert [e.get('src') for e in live.select('img:not(.h2v-logo),video,source')] == [
         e.get('src') for e in approved.select('img,video,source')], (key, 'media')
     for selector in ('h1,h2,h3', 'p', '.h2v-questions summary'):
         def texts(section):
@@ -70,6 +75,9 @@ def check_page(key):
 
 
 if __name__ == '__main__':
+    logo = requests.get(LOGO, allow_redirects=False, timeout=15)
+    assert logo.status_code == 200 and logo.content[:8] == b'\x89PNG\r\n\x1a\n'
+    assert logo.content[16:24] == b'\x00\x00\x00\x86\x00\x00\x00\xa7', 'Expected a 134 x 167 logo'
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(check_page, PAGES))
     assert len(get_html('/contact/',2238).select('form#forminator-module-2395')) == 1

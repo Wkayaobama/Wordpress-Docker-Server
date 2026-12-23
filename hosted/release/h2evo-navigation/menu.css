@@ -1,3 +1,9 @@
+.h2v-site-head .h2v-brand img.h2v-logo {
+  display:block; flex:none; width:44px; height:auto; aspect-ratio:134/167; object-fit:contain; border-radius:0
+}
+@media (max-width:999px) {
+  .h2v-site-head .h2v-brand img.h2v-logo { width:36px }
+}
 /* Preserve the approved Canvas layout. Reset the fallback's last-link styling inside nested groups. */
 #h2v-navigation.h2v-cms .h2v-entry { position:relative; min-width:0 }
 #h2v-navigation.h2v-cms.h2v-nav .h2v-entry a[href] {

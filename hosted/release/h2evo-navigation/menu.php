@@ -8,6 +8,16 @@ const PAGE_PATHS = [
     2352 => '/naturopathie/', 928 => '/wellness/', 872 => '/sport-3/', 2332 => '/gaming/',
 ];
 
+// Preserve the accessible home link and wordmark. Only replace its original inline icon.
+function brand_logo(string $content): string {
+    return preg_replace_callback(
+        '~(<a class="h2v-brand"[^>]*>\s*)<svg\b[^>]*>(?:(?!</svg>).)*</svg>(?=\s*H₂-Evo</a>)~s',
+        static function (array $match): string {
+            return $match[1].'<img class="h2v-logo" src="https://www.h2-evo.com/wp-content/uploads/2024/07/Picture3.png" width="134" height="167" alt="">';
+        }, $content, 1
+    ) ?? $content;
+}
+
 // Match local absolute and root-relative URLs. Leave external destinations alone.
 function menu_path(string $url): string {
     $parts = parse_url($url);
@@ -103,6 +113,7 @@ add_filter('the_content', static function ($content) {
     if (!is_page(array_keys(PAGE_PATHS)) || strpos($content, 'id="h2v-navigation"') === false) {
         return $content;
     }
+    $content = brand_logo($content);
     $menu = wp_get_nav_menu_object('nav') ?: wp_get_nav_menu_object('Nav');
     $items = $menu ? wp_get_nav_menu_items($menu->term_id) : false;
     return $items ? integrate_menu($content, $items, (int) get_queried_object_id()) : $content;
@@ -110,7 +121,7 @@ add_filter('the_content', static function ($content) {
 
 add_action('wp_enqueue_scripts', static function () {
     if (is_page(array_keys(PAGE_PATHS))) {
-        wp_enqueue_style('h2evo-navigation', plugins_url('menu.css', __FILE__), [], '1.0.0');
+        wp_enqueue_style('h2evo-navigation', plugins_url('menu.css', __FILE__), [], '1.2.0');
         wp_enqueue_script('h2evo-navigation', plugins_url('menu.js', __FILE__), [], '1.0.0', true);
     }
 });

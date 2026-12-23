@@ -1,6 +1,7 @@
 <?php
 namespace H2Evo\Release;
 defined('ABSPATH') || exit;
+require_once __DIR__.'/home.php';
 
 // No writes on installation, activation or GET. Only a signed-in administrator can run a step.
 add_action('admin_menu', static function () {
@@ -17,6 +18,8 @@ function release_screen(): void {
             if ($step==='stage') { stage(); }
             elseif ($step==='publish') { publish_release(); }
             elseif ($step==='restore') { rollback(); }
+            elseif ($step==='home_backup') { home_backup(); }
+            elseif ($step==='home_repair') { home_repair(); }
             else { throw new \RuntimeException('Action non reconnue.'); }
         } catch (\Throwable $e) {
             echo '<div class="notice notice-error"><p>'.esc_html($e->getMessage()).'</p></div>';
@@ -44,5 +47,6 @@ function release_screen(): void {
         submit_button($label, $action==='restore' ? 'secondary' : 'primary');
         echo '</form>';
     }
+    if ($state==='live') { home_repair_panel(); }
     echo '</div>';
 }

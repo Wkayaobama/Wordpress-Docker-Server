@@ -16,6 +16,16 @@ The plugin matches these card destinations by menu item ID. Deleting and recreat
 
 The parent **Applications** opens the landing page. The arrow opens a separate submenu. Escape closes it. Contact scrolls to the form on the homepage and opens `/contact/` on other pages. Deactivating the plugin leaves the published blocks’ fallback links in place, without the CMS dropdown or card synchronization.
 
+## Header logo and homepage recovery
+
+H2-Evo Navigation 1.2.1 serves the [original 134 × 167 PNG](https://www.h2-evo.com/wp-content/uploads/2024/07/Picture3.png) on all seven pages. [menu.php](h2evo-navigation/menu.php) replaces the original SVG once inside the labelled home link. The wordmark stays in place. [menu.css](h2evo-navigation/menu.css) displays the logo at 36 px wide on phones or 44 px on desktop. The existing 72/84 px header heights and intrinsic image ratio are preserved.
+
+Use the WordPress block editor for these seven pages. The Custom HTML block is the source for the page design. Opening an older document in Elementor can re-enable its builder mode and reveal the previous website. Compare both the saved content and the anonymous response before assuming a design was lost.
+
+The homepage recovery is complete. Page 6 still contained the exact approved production block, while Elementor mode was active again. In **Tools → H2-Evo → Accueil uniquement · page 6**, the backup action stored and verified a separate copy of the current WordPress post, all post metadata and the tracked page fields. The repair action rechecked those fields and restored the Canvas rendering without replacing matching content. The post, its Elementor document and the public permalink were retained. The recovery did not republish the other pages or change Nav.
+
+[home.php](h2evo-navigation/home.php) uses the non-autoloaded option `h2evo_home_6_before_repair_120`. The separate `h2evo_home_6_after_repair_120` journal stores completion and a digest of the resulting page. These are single-use records. Keep both private. To recover later edits, compare the snapshot to current content and revisions on a protected copy. Use only the affected fields through the WordPress API after review. Never use the seven-page rollback to undo just a logo or editor-mode change. A package downgrade to 1.1.1 restores the old icon while retaining machine previews. It leaves the saved WordPress state untouched.
+
 ## Machine photos
 
 H2-Evo Navigation 1.1.1 turns the existing four cards on the homepage and five service pages into **Agrandir la photo** buttons during server rendering. [The PHP filter](h2evo-navigation/previews.php) only adapts the original product markup. [The browser script](h2evo-navigation/previews.js) opens the same image in a native dialog. Select the image to magnify it again. Close with the × button, Escape or a click outside. Focus and scroll return to the original card. The dialog needs JavaScript. The 358 × 358 KK404 image has less detail than the other originals.
@@ -44,12 +54,28 @@ From the repository root, use PHP 8.3 CLI, PowerShell 7.5+, Python with Requests
 .\hosted\Build-Site.ps1
 python -B .\hosted\test_site.py
 .\hosted\release\Build-Release.ps1
+Invoke-WebRequest -Uri 'https://www.h2-evo.com/wp-content/uploads/2024/07/Picture3.png' -MaximumRedirection 0 -OutFile .\.local\Picture3.png
+python -B .\hosted\release\test_header.py
+php -n .\hosted\release\test_home.php
 python -B .\hosted\release\test_previews.py
 Get-FileHash -LiteralPath .\.local\h2evo-navigation.zip -Algorithm SHA256
 python -B .\hosted\release\check_public.py
 ```
 
 The first build creates the historical inputs in `.local/site`. The release build checks the seven approved SHA-256 hashes, converts preview links to public URLs, writes the fallback blocks to `.local/production` and packages only the allowlisted plugin files in `.local/h2evo-navigation.zip`. It performs no site writes. The offline photo test checks all 24 buttons at two screen sizes. Use `--php` to pass the PHP executable if needed. The public check compares anonymous responses to the release baseline, including URLs, page IDs, styles, section order, headings, images, contact form, navigation, photo controls and card links. Intentional CMS changes can cause baseline differences. No test message is sent.
+
+### Measure the public header and photo buttons
+
+The [live layout rules](header-layout.json) cover the signed-out homepage after the server-side transformations. Run this static check with the skill's Python dependencies installed. It measures the header, logo, menu and four photo controls at 390 and 1280 px. Check the report for blocked resources. The local interaction tests above exercise JavaScript separately.
+
+```powershell
+$skill = '.\.agents\skills\wordpress-site-delivery'
+python -B "$skill\scripts\measure_layout.py" 'https://www.h2-evo.com/' --allow-public `
+    --contract .\hosted\release\header-layout.json --out .\.local\live-header.json
+if ($LASTEXITCODE) { throw 'Inspect the layout check and network results.' }
+```
+
+The deployed 1.2.1 archive had SHA-256 `CE20F85201FA4AFA92C72AB5B73DF029724DE41612CCD0B4E2D73D725D1D37BD`. A fresh ZIP can differ because of filesystem timestamps. Compare its eleven entries with the reviewed source before using it. To upgrade this existing plugin on an approved site, use **Extensions → Ajouter → Téléverser une extension**, upload the generated ZIP, check both names and both versions and replace only the intended installation. Keep a prior archive for rollback and run the anonymous checks again. The release and recovery controls in Tools are separate operations.
 
 ## Deployment record and rollback
 

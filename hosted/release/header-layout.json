@@ -1,0 +1,12 @@
+{
+ "widths":[390,1280],
+ "elements":{
+   "header":{"selector":".h2v-site-head","count":1,"minHeight":{"0":72,"1000":84},"maxHeight":{"0":72,"1000":84}},
+   "brand":{"selector":".h2v-brand","count":1},
+   "logo":{"selector":".h2v-brand img.h2v-logo","count":1,"minWidth":{"0":36,"1000":44},"maxWidth":{"0":36,"1000":44}},
+   "menu":{"selector":".h2v-toggle > summary","count":{"0":1,"1000":0}},
+   "nav":{"selector":"nav.h2v-cms","count":{"0":0,"1000":1}},
+   "cards":{"selector":".h2v-product .h2v-enlarge","count":4},
+   "links":{"selector":".h2v-product a","count":0}},
+ "noOverlap":[["brand","menu"],["brand","nav"],["cards","cards"]]
+}
