@@ -9,7 +9,8 @@ function localLink(string $path): string {
     return esc(ORIGIN.$path);
 }
 
-function siteHeader(array $menu, string $key): string {
+function siteHeader(array $menu, string $key, bool $offline): string {
+    $apps = $menu['applications'][2];
     ob_start(); ?>
     <div class="h2v-bar">
         <header class="h2v-site-head h2v-frame">
@@ -19,8 +20,9 @@ function siteHeader(array $menu, string $key): string {
             </details>
             <nav class="h2v-nav" id="h2v-navigation" aria-label="Navigation principale">
 <?php foreach ($menu as $target=>[$label,$path]):
-    $url = ($key==='accueil' && $target==='contact') ? '#contact' : localLink($path); ?>
-                <a href="<?=$url?>"<?=$target===$key ? ' aria-current="page"' : ''?>><?=esc($label)?></a>
+    $url = ($key==='accueil' && $target==='contact') ? '#contact' : reviewLink($target,$path,$offline);
+    $current = $target===$key ? 'page' : ($target==='applications' && isset($apps[$key]) ? 'location' : ''); ?>
+                <a href="<?=$url?>"<?=$current ? ' aria-current="'.$current.'"' : ''?>><?=esc($label)?></a>
 <?php endforeach; ?>
             </nav>
         </header>
@@ -51,16 +53,58 @@ function hero(bool $offline): void { ?>
     </section>
 <?php }
 
+function biography(array $bio): void {
+    if (count($bio['paragraphs'])!==5) { throw new \RuntimeException('Check biography source.'); } ?>
+    <section class="h2v-bio" id="qui-suis-je" aria-labelledby="h2v-bio-title">
+        <div class="h2v-frame h2v-bio-layout">
+            <div class="h2v-bio-title">
+                <h2 id="h2v-bio-title"><?=esc($bio['title'])?></h2>
+                <span>Roberto Esposito</span>
+            </div>
+            <div class="h2v-story">
+<?php foreach ($bio['paragraphs'] as $text): ?>
+                <p><?=esc($text)?></p>
+<?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+<?php }
+
 function homepage(array $pages,array $models,array $images,string $form,bool $offline): void {
     hero($offline);
     $intro = $pages['presentation']['features'][0];
     $intro['localContact'] = true;
     feature($intro,1,$offline);
     about($pages['presentation']);
+    biography($pages['biography']);
     productGrid($models,$images);
     foreach ($pages['services']['features'] as $i=>$item) { feature($item,$i+2,$offline); }
     contact($form);
 }
+
+function applicationIndex(array $copy,array $destinations,array $services,bool $offline): void { ?>
+    <section class="h2v-apps" aria-labelledby="h2v-app-title">
+        <div class="h2v-frame">
+            <p class="h2v-kicker">Applications</p>
+            <h1 id="h2v-app-title"><?=esc($copy['title'])?></h1>
+            <p class="h2v-lead"><?=esc($copy['intro'])?></p>
+            <div class="h2v-app-grid">
+<?php foreach ($destinations as $key=>[$label,$path]):
+    $record = $services[$key]; ?>
+                <article class="h2v-app-card">
+                    <img src="<?=coverUrl($record['image'],$offline)?>" alt="<?=esc($record['alt'])?>">
+                    <h2><a class="h2v-app-link" href="<?=reviewLink($key,$path,$offline)?>"><?=esc($label)?> <?=icon('arrow')?></a></h2>
+                    <p><?=esc($copy['summaries'][$key])?></p>
+                </article>
+<?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+    <div class="h2v-frame h2v-app-help">
+        <h2><?=esc($copy['question'])?></h2>
+        <a class="h2v-action" href="<?=ORIGIN?>/contact/">Poser une question <?=icon('arrow')?></a>
+    </div>
+<?php }
 
 function service(string $key,array $record): void { ?>
     <section class="h2v-feature h2v-service" aria-labelledby="h2v-service-title">
@@ -101,9 +145,11 @@ function sitePage(string $key, array $menu, array $pages, array $services, array
         ? '<p>Le formulaire de contact est disponible dans l’aperçu WordPress.</p>'
         : '[forminator_form id="2395"]';
     ob_start();
-    echo '<div id="h2v-'.$key.'" lang="fr">'."\n".siteHeader($menu,$key);
+    echo '<div id="h2v-'.$key.'" lang="fr">'."\n".siteHeader($menu,$key,$offline);
     if ($key==='accueil') {
         homepage($pages,$models,$images,$form,$offline);
+    } elseif ($key==='applications') {
+        applicationIndex($pages['applications'],$menu['applications'][2],$services,$offline);
     } elseif (isset($services[$key])) {
         $record = $services[$key];
         $record['src'] = coverUrl($record['image'],$offline);

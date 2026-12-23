@@ -2,9 +2,11 @@
   "accueil": ["Accueil", "/"],
   "esthetique": ["Services", "/beauty/"],
   "sante": ["Santé", "/wellness-2/"],
-  "sport": ["Sport", "/sport-3/"],
-  "wellness": ["Wellness", "/wellness/"],
+  "applications": ["Applications", "/applications/", {
+    "wellness": ["Wellness", "/wellness/"],
+    "sport": ["Sport", "/sport-3/"],
+    "gaming": ["Gaming", "/gaming/"]
+  }],
   "naturopathie": ["Naturopathie", "/naturopathie/"],
-  "gaming": ["Gaming", "/gaming/"],
   "contact": ["Contact", "/contact/"]
 }
