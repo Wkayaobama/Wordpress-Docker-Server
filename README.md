@@ -2,6 +2,10 @@
 
 H2-Evo is the first site in this repository. [Production deployment and rollback](hosted/release/README.md) covers the seven live pages and their WordPress Nav menu. Git and Docker are separate from the hosted WordPress deployment.
 
+## Practice locally
+
+Run `.\lab.ps1` in PowerShell 7.5+ on Windows to create or resume a separate WordPress lab on `127.0.0.1:8093`. Run `.\lab.ps1 help` for the commands. The [practice guide](lab/README.md) walks through setup, an Elementor Atomic page, a reusable PHP component edit, WP-CLI inspection, Chrome checks and stopping without losing work.
+
 ## Focused WordPress skills
 
 For an interrupted local installation, start with [Docker diagnosis, recovery and Chrome handover](.agents/skills/wordpress-render-loop/references/docker-chrome.md). For a working sandbox, follow the [MCP, WP-CLI and browser trace](.agents/skills/wordpress-render-loop/references/loopback.md) or the [two-page disposable rehearsal](.agents/skills/wordpress-render-loop/references/rehearsal.md). The rehearsal runs an Atomic document and a PHP export on separate WordPress pages.

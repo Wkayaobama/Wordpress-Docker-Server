@@ -163,10 +163,15 @@ class Adapter:
         return {'available':len(uris),'readCharacters':guides}
 
 
-def workshop_evidence(raw, page, width):
+def workshop_evidence(raw, page, width, saved_titles):
     root = page.locator('#ws-overview')
     require(len(raw.select('#ws-overview'))==root.count()==1 and root.locator('svg.ws-art').count()==2,
             'Workshop markup differs after WordPress rendering.')
+    selector = '#ws-overview .ws-card h3'
+    raw_titles = [' '.join(h.get_text().split()) for h in raw.select(selector)]
+    dom_titles = [' '.join(s.split()) for s in page.locator(selector+':visible').all_inner_texts()]
+    require(len(saved_titles)==4 and saved_titles==raw_titles==dom_titles,
+            'Card titles differ between the stored block, response and visible DOM.')
     link = root.locator('a').first
     link.press('Enter')
     page.keyboard.press('Tab')
@@ -177,7 +182,7 @@ def workshop_evidence(raw, page, width):
     cards = root.locator('.ws-card').evaluate_all(
         'els=>els.map(e=>Math.round(e.getBoundingClientRect().left))')
     require(len(cards)==4 and len(set(cards))==(1 if width==390 else 4),'Workshop columns differ.')
-    return {'columns':len(set(cards)), 'firstDisclosureOpened':True}
+    return {'columns':len(set(cards)), 'firstDisclosureOpened':True, 'titlesMatched':True}
 
 
 def browser_evidence(record, expected=None, workshop=False, chrome_only=False):
@@ -241,7 +246,9 @@ def browser_evidence(record, expected=None, workshop=False, chrome_only=False):
                     'Builder mode, raw Elementor root and DOM root disagree. Review rendering.')
             require(result['overflow']<=1, 'Horizontal overflow in browser.')
             if workshop:
-                result['workshop'] = workshop_evidence(raw,page,width)
+                result['workshop'] = workshop_evidence(raw,page,width,workshop)
+            context.unroute_all(behavior='wait')
+            result['blocked'] = len(blocked)
             rows.append(result)
             context.close()
         browser.close()
@@ -255,7 +262,12 @@ def trace(project, adapter, pid, expected=None, workshop=False, baseline=None, c
     if structure is not NON_BUILDER:
         require(before['roots']==len(structure['elements']), 'MCP root count differs from stored tree.')
     print('MCP and WP-CLI agree on editor mode. Checking guest responses.',file=sys.stderr,flush=True)
-    pages = browser_evidence(before, expected, workshop, chrome_only)
+    titles = None
+    if workshop:
+        block = project.wp('post','get',str(pid),'--field=post_content',stage='Read saved Workshop cards')
+        titles = [' '.join(h.get_text().split()) for h in BeautifulSoup(block,'html.parser').select('#ws-overview .ws-card h3')]
+        require(len(titles)==4,'Expected four saved Workshop card titles.')
+    pages = browser_evidence(before, expected, titles, chrome_only)
     require(project.observe(pid)==before,'Page changed during comparison. Discard this run.')
     return {'wp':{k:v for k,v in before.items() if k not in ('url','home')},
             'mcp':{'protocol':adapter.protocol,'tools':len(adapter.tools),

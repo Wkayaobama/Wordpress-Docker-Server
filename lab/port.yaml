@@ -1,0 +1,5 @@
+# Overlay for the persistent exercise only. Keep the random port for disposable rehearsals.
+services:
+  wp:
+    ports: !override
+      - "127.0.0.1:8093:80"

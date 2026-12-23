@@ -2,6 +2,8 @@
 
 Run this only when a local test installation is appropriate. It starts MySQL and Apache, downloads Elementor, creates a temporary local user and an application password, writes synthetic pages and publishes them **inside a new loopback project**. It then tears down that project's containers, network and volumes. It accepts no existing project name, host, credentials or production URL. It does not deploy a site or test a remote proxy.
 
+For repeated practice across sessions, use the [persistent PowerShell lab in the repository](https://github.com/Wkayaobama/Wordpress-Docker-Server/tree/main/lab). From that checkout run `.\lab.ps1` to create or resume the two pages on port 8093. `.\lab.ps1 stop` preserves the practice files and Docker volumes.
+
 ## PowerShell
 
 Use a local Linux-container Docker engine with Compose v2, Python 3.10+, Requests, Beautiful Soup, Playwright and Chrome or Playwright Chromium. The optional PHP portion needs the companion skill and PHP 8.3 CLI. The first run can download large images and a plugin. Verify free space on the Docker storage drive as well as the source drive. The helper's 2 GiB source-drive guard is only an early warning. It cannot predict image downloads or validate the Docker virtual disk.
@@ -15,7 +17,7 @@ docker compose version
 docker system df
 Get-PSDrive -PSProvider FileSystem | Select-Object Name,Free
 # Once in the intended virtual environment
-& $py -m pip install requests beautifulsoup4 playwright
+& $py -m pip install requests beautifulsoup4 "playwright>=1.41"
 # If Google Chrome is unavailable
 & $py -m playwright install chromium
 ```
@@ -37,6 +39,8 @@ if ($LASTEXITCODE) { throw 'Check the last successful phase and confirm project 
 4. The draft receives a proposed widget with `xml_structure` set to `<e-heading configuration-id="title"/>`. The matching `element_config.title` contains a literal heading and `tag` of `h1`. The first `elementor-build-composition` uses `dry_run=true`. Compare the tracked state, then apply once with `dry_run=false`. Inspect the newly assigned `root_element_ids` and reread that subtree with `include_content=true`. Expect one root and a changed tree digest. A stable digest says nothing about unobserved metadata or revision history.
 5. Publish only that synthetic document with `elementor-publish-document`. Compare the saved tree with the MCP root structure and verify the known heading in both the anonymous HTML and visible DOM. Inspect overflow, root identity and any blocked requests at 390 and 1280 px. The script compares state again after the browser checks.
 6. The optional second page uses a separate WordPress draft from the companion skill's exact block, via `wp post create -`. WP-CLI sets the Canvas template, checks the normalized bytes and inactive builder mode, then publishes that local page. Verify that the widget API correctly identifies the non-builder page, the SVGs survive, four cards form the expected columns, an anchor moves keyboard focus and Space opens a disclosure. A different anonymous or restricted CMS role may sanitize the same export.
+
+For Workshop the trace also compares the four saved card titles returned by WP-CLI with the initial response and visible headings at both widths. Look for `titlesMatched` in the browser results.
 
 This is a deliberately small test of two rendering paths. It does not exercise a Pro license, a visual editor sign-in, publication of an existing customer page, remote credentials, CDN caching or a physical phone. For a real change, review a draft with its owner before the scoped release decision. Do not transfer the automatic publication step to an existing site.
 
