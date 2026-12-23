@@ -1,10 +1,12 @@
 """Create an isolated local WordPress install, exercise an Atomic page, then remove this lab."""
 import argparse
+import hashlib
 import json
 import os
 import secrets
 import shutil
 import sys
+from pathlib import Path
 
 from trace import Adapter, HERE, Project, Stop, command, require, run, trace
 
@@ -24,7 +26,24 @@ echo wp_json_encode(['url'=>rest_url('mcp/mcp-adapter-default-server'),
 """
 
 
-def rehearse(site):
+def component_roundtrip(site, adapter, block):
+    # A separate page and writer. Never mix raw HTML into the Atomic document.
+    draft = site.wp('post','create','-','--post_type=page','--post_status=draft','--post_title=Workshop',
+                    '--user=lab_editor','--porcelain',stdin=block,stage='Import a local block into a lab draft')
+    require(draft.isdigit(), 'Expected the new block page ID.')
+    pid = int(draft)
+    site.wp('post','meta','update',draft,'_wp_page_template','elementor_canvas',stage='Set Canvas on the new draft')
+    state = site.observe(pid)
+    require(state['status']=='draft' and not state['builderMode'] and state['template']=='elementor_canvas'
+            and state['contentHash']==hashlib.sha256(block).hexdigest(), 'Stored block or template mismatch.')
+    print('WP-CLI confirmed the exact PHP export in a separate draft',pid,flush=True)
+    site.wp('post','update',draft,'--post_status=publish','--user=lab_editor',stage='Publish local block sample')
+    report = trace(site,adapter,pid,workshop=True)
+    require(report['wp']['contentHash']==state['contentHash'],'Block changed on publication.')
+    print(json.dumps(report,indent=2),flush=True)
+
+
+def rehearse(site, block):
     print('Provisioning synthetic WordPress data on',site.origin,flush=True)
     site.wp('core','install','--title=Loop exercise','--admin_user=lab_editor',
             '--admin_email=lab@example.test','--skip-email','--prompt=admin_password',
@@ -47,7 +66,7 @@ def rehearse(site):
         return result['structuredContent'] if 'structuredContent' in result else json.loads(result['content'][0]['text'])
 
     result = lab_call('elementor-create-page',title='Field notes',post_type='page',template='elementor_canvas')
-    pid = result.get('post_id')
+    pid = result.get('id')
     require(type(pid) is int and pid>0, 'Missing ID in create-page response.')
     baseline = site.observe(pid)
     require(baseline['builderMode'] and baseline['template']=='elementor_canvas'
@@ -72,6 +91,8 @@ def rehearse(site):
     report = trace(site,adapter,pid,expected=marker)
     require(report['wp']['elementorHash']==stored['elementorHash'],'Document changed during publish.')
     print(json.dumps(report,indent=2),flush=True)
+    if block:
+        component_roundtrip(site,adapter,block)
     adapter.http.close()
 
 
@@ -79,7 +100,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--disposable',action='store_true',required=True,
                         help='Create a new local Docker project and discard its data on exit.')
-    parser.parse_args()
+    parser.add_argument('--overview',type=Path,help='Optional trusted PHP exercise overview.wp.html')
+    options = parser.parse_args()
+    block = None
+    if options.overview:
+        require(options.overview.name=='overview.wp.html' and options.overview.stat().st_size<150000,
+                'Only the workshop overview.wp.html example is expected.')
+        block = options.overview.read_bytes().replace(b'\r\n',b'\n').strip()
+        require(block.startswith(b'<!-- wp:html -->') and block.endswith(b'<!-- /wp:html -->')
+                and block.count(b'id="ws-overview"')==1, 'Select the trusted workshop example.')
     require(shutil.disk_usage(HERE).free >= 2 * 1024**3,
             'Low local disk space. Check the host and Docker data volume before retrying.')
     project = 'wploop'+secrets.token_hex(8)
@@ -95,16 +124,16 @@ def main():
     try:
         site.compose('up','--wait','--wait-timeout','160','db','wp',timeout=300,stage='Start isolated project')
         site.bind()
-        rehearse(site)
+        rehearse(site, block)
     finally:
+        failed = sys.exc_info()[0] is not None
         try:
             site.compose('down','--volumes',stage='Remove isolated lab',timeout=150)
             print('Removed disposable project and volumes',project,flush=True)
-        except Exception as exc:
+        except Exception:
             print('Cleanup failed for',project,'— see the recovery instructions.',file=sys.stderr)
-            if sys.exc_info()[1] is exc and exc.__context__ is not None:
-                raise exc.__context__ from None
-            raise
+            if not failed:
+                raise
 
 
 if __name__=='__main__':

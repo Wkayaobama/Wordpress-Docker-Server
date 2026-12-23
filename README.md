@@ -4,6 +4,8 @@ H2-Evo is the first site in this repository. [Production deployment and rollback
 
 ## Focused WordPress skills
 
+For an interrupted local installation, start with [Docker diagnosis, recovery and Chrome handover](.agents/skills/wordpress-render-loop/references/docker-chrome.md). For a working sandbox, follow the [MCP, WP-CLI and browser trace](.agents/skills/wordpress-render-loop/references/loopback.md) or the [two-page disposable rehearsal](.agents/skills/wordpress-render-loop/references/rehearsal.md). The rehearsal runs an Atomic document and a PHP export on separate WordPress pages.
+
 - [WordPress Render Loop](.agents/skills/wordpress-render-loop/SKILL.md) compares WP-CLI, the WordPress MCP Adapter, Elementor and the rendered page. It distinguishes local experiments from the actual hosted deployment.
 - [WordPress Responsive Components](.agents/skills/wordpress-responsive-components/SKILL.md) explains the H2-Evo design decisions and includes two runnable PHP page compositions with shared components, responsive checks and a reproducible regression.
 

@@ -8,6 +8,9 @@ WIDTHS = (320, 390, 639, 640, 740, 741, 768, 1023, 1024, 1440, 1920)
 
 
 def exercise(page, name):
+    assert page.locator(".ws-pair").evaluate_all(
+        "els=>els.every(el=>el.firstElementChild.matches('.ws-words') && el.lastElementChild.matches('.ws-art'))"
+    ), (name, "expected text first in source order")
     target = f"#ws-{name}-exercises"
     ids = page.locator("[id]").evaluate_all("els => els.map(e => e.id)")
     assert all(ids) and len(ids) == len(set(ids)), (name, "duplicate or empty ID")
@@ -77,6 +80,7 @@ def main():
     args = parser.parse_args()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True)
+        shared_cards = None
         for name in ("overview", "catalogue"):
             preview = (args.directory / f"{name}.html").resolve()
             block = preview.with_suffix(".wp.html").read_bytes()
@@ -84,6 +88,10 @@ def main():
             assert preview.read_bytes().count(block) == 1, (name, "preview and block differ")
             page = browser.new_page(offline=True, viewport={"width": 390, "height": 900})
             page.goto(preview.as_uri())
+            copy = page.locator(".ws-card").all_text_contents()
+            if shared_cards is not None:
+                assert copy == shared_cards, "card content diverged between page compositions"
+            shared_cards = copy
             exercise(page, name)
             if args.break_stack:
                 page.add_style_tag(content="@media (width:740px) { .ws-reverse .ws-art { order:-1 } }")

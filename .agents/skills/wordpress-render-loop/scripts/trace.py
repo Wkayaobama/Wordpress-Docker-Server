@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
+NON_BUILDER = object()
 ROUTE = '/wp-json/mcp/mcp-adapter-default-server'
 READS = {'elementor-list-resources', 'elementor-read-resource', 'elementor-get-page-structure',
          'elementor-get-widget-schemas'}
@@ -131,14 +132,24 @@ class Adapter:
 
     def read(self, name, **kw):
         require(name in READS and name in self.tools, 'Required Elementor read tool unavailable.')
-        require(set(kw)<=self.tools[name].get('properties',{}).keys(), 'Read schema differs from example.')
+        schema = self.tools[name]
+        require(set(schema.get('required',[]))<=kw.keys()<=schema.get('properties',{}).keys(),
+                'Read schema differs from example.')
         res = self.rpc('tools/call',dict(name=name,arguments=kw))
         if res.get('isError'):
             message = res.get('content',[{}])[0].get('text','')
             if name=='elementor-get-page-structure' and message.strip()=='This post is not built with Elementor.':
-                return None
+                return NON_BUILDER
             raise Stop(name+' returned a tool error. Check page, schema and permissions.')
-        return res['structuredContent'] if 'structuredContent' in res else json.loads(res['content'][0]['text'])
+        obj = res['structuredContent'] if 'structuredContent' in res else json.loads(res['content'][0]['text'])
+        if name=='elementor-get-page-structure':
+            require(isinstance(obj,dict) and isinstance(obj.get('elements'),list)
+                    and obj.get('post_id',kw['post_id'])==kw['post_id'], 'Invalid structure or mismatched page.')
+            require(all(isinstance(e,dict) and isinstance(e.get('id'),str) and e['id'] for e in obj['elements']),
+                    'Missing or malformed root element ID.')
+            if 'element_id' in kw:
+                require([e['id'] for e in obj['elements']]==[kw['element_id']], 'Wrong Elementor subtree.')
+        return obj
 
     def guidelines(self):
         items = self.read('elementor-list-resources')['resources']
@@ -152,7 +163,24 @@ class Adapter:
         return {'available':len(uris),'readCharacters':guides}
 
 
-def browser_evidence(record, expected=None):
+def workshop_evidence(raw, page, width):
+    root = page.locator('#ws-overview')
+    require(len(raw.select('#ws-overview'))==root.count()==1 and root.locator('svg.ws-art').count()==2,
+            'Workshop markup differs after WordPress rendering.')
+    link = root.locator('a').first
+    link.press('Enter')
+    page.keyboard.press('Tab')
+    summary = root.locator('summary').first
+    require(summary.evaluate('e=>e===document.activeElement'), 'Focus did not reach first disclosure.')
+    page.keyboard.press('Space')
+    require(root.locator('details[open] p:visible').count()==1,'Disclosure did not open.')
+    cards = root.locator('.ws-card').evaluate_all(
+        'els=>els.map(e=>Math.round(e.getBoundingClientRect().left))')
+    require(len(cards)==4 and len(set(cards))==(1 if width==390 else 4),'Workshop columns differ.')
+    return {'columns':len(set(cards)), 'firstDisclosureOpened':True}
+
+
+def browser_evidence(record, expected=None, workshop=False, chrome_only=False):
     """Fresh anonymous Chromium contexts. Restrict network requests to same-origin GETs."""
     origin, url = record['home'], record['url']
     parsed = urlsplit(url)
@@ -163,8 +191,12 @@ def browser_evidence(record, expected=None):
     with sync_playwright() as pw:
         try:
             browser = pw.chromium.launch(channel='chrome',args=['--no-proxy-server'])
+            channel = 'chrome'
         except Exception:
+            if chrome_only:
+                raise Stop('Google Chrome could not launch. No Chrome handover prepared.')
             browser = pw.chromium.launch(args=['--no-proxy-server'])
+            channel = 'chromium'
         for width in (390,1280):
             context = browser.new_context(viewport={'width':width,'height':900},service_workers='block',
                                           reduced_motion='reduce',accept_downloads=False)
@@ -199,7 +231,8 @@ def browser_evidence(record, expected=None):
             require(marker in result.pop('classes') and result['width']==width and page.url==url,
                     'Browser page or viewport changed.')
             root = f'[data-elementor-id="{record["id"]}"]'
-            result.update(rawH1=len(raw.select('h1')),rawBuilder=bool(raw.select_one(root)),
+            result.update(channel=channel,version=browser.version,
+                          rawH1=len(raw.select('h1')),rawBuilder=bool(raw.select_one(root)),
                           domBuilder=bool(page.locator(root).count()),blocked=len(blocked))
             if expected:
                 require(result['rawH1']==result['h1']==1 and raw.h1.get_text(strip=True)==first==expected,
@@ -207,21 +240,26 @@ def browser_evidence(record, expected=None):
             require(result['rawBuilder']==result['domBuilder']==record['builderMode'],
                     'Builder mode, raw Elementor root and DOM root disagree. Review rendering.')
             require(result['overflow']<=1, 'Horizontal overflow in browser.')
+            if workshop:
+                result['workshop'] = workshop_evidence(raw,page,width)
             rows.append(result)
             context.close()
         browser.close()
     return rows
 
 
-def trace(project, adapter, pid, expected=None):
-    before = project.observe(pid)
+def trace(project, adapter, pid, expected=None, workshop=False, baseline=None, chrome_only=False):
+    before = project.observe(pid) if baseline is None else baseline
     structure = adapter.read('elementor-get-page-structure',post_id=pid)
-    require(before['builderMode']==(structure is not None),'WP-CLI and Elementor disagree on the document.')
-    pages = browser_evidence(before, expected)
+    require(before['builderMode']==(structure is not NON_BUILDER),'WP-CLI and Elementor disagree on the document.')
+    if structure is not NON_BUILDER:
+        require(before['roots']==len(structure['elements']), 'MCP root count differs from stored tree.')
+    print('MCP and WP-CLI agree on editor mode. Checking guest responses.',file=sys.stderr,flush=True)
+    pages = browser_evidence(before, expected, workshop, chrome_only)
     require(project.observe(pid)==before,'Page changed during comparison. Discard this run.')
     return {'wp':{k:v for k,v in before.items() if k not in ('url','home')},
             'mcp':{'protocol':adapter.protocol,'tools':len(adapter.tools),
-                   'structure':'read' if structure is not None else 'non-Elementor page'},
+                   'structure':'read' if structure is not NON_BUILDER else 'non-Elementor page'},
             'browser':pages,'observedFieldsStable':True}
 
 
@@ -232,15 +270,23 @@ def main():
     parser.add_argument('--page-id',type=int,required=True)
     parser.add_argument('--config',type=Path,required=True)
     parser.add_argument('--compose',type=Path,default=Path('compose.yaml'))
+    parser.add_argument('--chrome-handoff',action='store_true',
+                        help='Require Google Chrome and return the verified local URL for manual review.')
     args = parser.parse_args()
     project = Project(args.project,args.compose)
     project.bind(args.port)
     record = project.observe(args.page_id)
     require(record['public'],'Provide a published, unprotected page.')
+    print('WP-CLI confirmed local page',record['id'],'builder mode',record['builderMode'],file=sys.stderr,flush=True)
     client = Adapter(project.origin,json.loads(args.config.read_text(encoding='utf-8-sig')))
     try:
         resources = client.guidelines()
-        result = trace(project,client,args.page_id)
+        print('MCP initialized, tools listed and available guidance checked.',file=sys.stderr,flush=True)
+        result = trace(project,client,args.page_id,baseline=record,chrome_only=args.chrome_handoff)
+        if args.chrome_handoff:
+            require(re.fullmatch(r'/[a-zA-Z0-9._~%/-]*',urlsplit(record['url']).path),
+                    'Review the permalink manually. No handover prepared.')
+            result['reviewUrl'] = record['url']
         print(json.dumps({'resources':resources,**result},indent=2))
     finally:
         client.http.close()

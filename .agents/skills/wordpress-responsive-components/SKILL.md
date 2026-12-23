@@ -52,6 +52,8 @@ To reproduce a real class of error, run `& $py -B "$skill/scripts/test_component
 
 ## 4. Close the design loop
 
+For a local WordPress round trip, the companion WordPress Render Loop skill accepts the generated `overview.wp.html` via `--overview` in its [disposable exercise](https://github.com/Wkayaobama/Wordpress-Docker-Server/blob/main/.agents/skills/wordpress-render-loop/references/rehearsal.md). It uses WP-CLI to save the block on a separate test page and compares the saved bytes with the generated fragment before checking the server response and keyboard behavior. This requires a running local Docker engine and a separate decision to run the exercise.
+
 1. Inspect both compositions with real short and long copy, key images, fallback fonts, enlarged text, motion preferences and all disclosure states. Adjust the smallest rule that owns the failure. Rerun the original failure and each consumer. Avoid hiding overflow at the body level.
 2. For an approved draft, place a single `.wp.html` fragment in the WordPress code editor, or its inner markup in one existing Custom HTML block. Check that the editor preserves scoped styles, SVG, heading structure and controls. If the host strips them, move approved styles into an enqueued stylesheet and artwork into permitted media. Do not weaken filtering.
 3. Compare the anonymous response and the live DOM with the draft. Check actual menu order, form rendering, accessible labels, anchor focus, logo dimensions and overlays. Check the page again after promotion. For builder disagreements, use the WordPress Render Loop skill if available.

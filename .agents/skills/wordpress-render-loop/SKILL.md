@@ -9,9 +9,13 @@ Identify which representation changed before writing again. A working MCP sessio
 
 ## Select the path
 
+Read the [protocol and evidence guide](references/loopback.md) to follow a request across the host, containers, PHP and browser. It includes the individual WP-CLI reads, MCP parameters and failure decisions.
+
+If Docker stops responding, reports read-only storage or a browser shows an old page after restart, use [Docker recovery and Chrome handover](references/docker-chrome.md). It covers the incident, Windows and WSL checks, project-scoped cleanup, service recovery and a Chrome-only readiness test. For a healthy system skip to the handover. No existing browser session or login is transferred.
+
 - **Existing local WordPress:** use the read-only trace below on a trusted Compose project. It compares a published page with a guest browser. Stop on conflicting page identity, redirects, missing tools or a change during measurement.
 - **Hosted WordPress:** follow the [H2-Evo investigation](references/hosted-debugging.md) for the actual build, WordPress admin, PHP filter, browser and rollback workflow. The production rollout used wp-admin, generated Custom HTML and a plugin. The local Elementor MCP connection never deployed H2-Evo.
-- **Disposable exercise:** [rehearsal.py](scripts/rehearsal.py) and [sandbox.yaml](scripts/sandbox.yaml) are a separate experiment. At this checkpoint the full Atomic write and publish exercise is unverified. The first attempt was interrupted by a full Docker disk. Never substitute an existing site for the temporary project.
+- **Disposable exercise:** the [isolated rehearsal](references/rehearsal.md) covers setup, writes, tests and cleanup. Run `python -B "$skill/scripts/rehearsal.py" --disposable` only for a local exercise. It creates and publishes a synthetic Atomic page inside a new Docker project. The optional PHP comparison uses a separate page. Never substitute an existing site for this lab.
 
 ## Follow one published page
 
