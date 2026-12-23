@@ -5,7 +5,7 @@ $ErrorActionPreference='Stop'
 $root=Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $dir=Join-Path $PSScriptRoot 'h2evo-navigation'
 $bundle=Join-Path $root '.local/h2evo-navigation.zip'
-$names=@('admin.php','h2evo-navigation.php','menu.css','menu.js','menu.php','plan.php','release.php')
+$names=@('admin.php','h2evo-navigation.php','menu.css','menu.js','menu.php','plan.php','previews.php','previews.css','previews.js','release.php')
 $files=Get-ChildItem -LiteralPath $dir -File
 if(Compare-Object $files.Name $names){throw 'Check release file list.'}
 foreach($file in $files.Where({$_.Extension -eq '.php'})){

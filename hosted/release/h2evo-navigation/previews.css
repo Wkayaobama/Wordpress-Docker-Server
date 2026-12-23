@@ -1,0 +1,38 @@
+/* Keep the approved grid dimensions. A machine card opens a dialog on this page. */
+.h2v-models .h2v-product button.h2v-enlarge {
+  display:block; width:100%; height:100%; margin:0; padding:0; text-align:left;
+  font:inherit; letter-spacing:normal; text-transform:none; white-space:normal;
+  border-radius:inherit; overflow:hidden; border:1px solid var(--rule);
+  color:var(--ink); background:white; cursor:zoom-in; box-shadow:none
+}
+.h2v-models .h2v-product button.h2v-enlarge:is(:hover,:focus-visible) {
+  color:var(--ink); background:white; border-color:var(--action); box-shadow:0 12px 32px #061d3010
+}
+html:has(dialog.h2v-preview[open]) { overflow:hidden; scrollbar-gutter:stable }
+dialog.h2v-preview {
+  position:fixed; inset:0; margin:auto; width:min(850px,96vw); max-width:96vw;
+  height:min(840px,92vh); height:min(840px,92dvh); max-height:96vh;
+  padding:0; border:0; border-radius:14px; overflow:hidden; background:white;
+  color:#081e30; box-shadow:0 20px 72px #0214254d; box-sizing:border-box
+}
+dialog.h2v-preview:not([open]) { display:none }
+dialog.h2v-preview[open] { display:grid; grid-template-rows:auto minmax(0,1fr) }
+dialog.h2v-preview::backdrop { background:rgba(3,20,35,.82) }
+.h2v-preview .h2v-preview-head {
+  display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 16px 10px 22px;
+  border-bottom:1px solid #d6e5e9; font:600 clamp(17px,3vw,22px)/1.3 Roboto,Arial,sans-serif
+}
+dialog.h2v-preview[open] button {
+  display:block; padding:0; margin:0; border:0; border-radius:0; background:white;
+  min-width:0; box-shadow:none; color:#006882; text-transform:none; letter-spacing:normal; transition:none
+}
+dialog.h2v-preview[open] .h2v-preview-head button.h2v-dismiss {
+  min-width:44px; min-height:44px; border-radius:50%; font:400 30px/1 Arial,sans-serif;
+  background:#006882; color:white; cursor:pointer
+}
+dialog.h2v-preview[open] .h2v-preview-head button.h2v-dismiss:hover { background:#081e30 }
+dialog.h2v-preview[open] button:focus-visible { outline:3px solid #006882; outline-offset:3px }
+dialog.h2v-preview .h2v-viewport { overflow:auto; overscroll-behavior:contain; min-height:0 }
+dialog.h2v-preview[open] .h2v-viewport button.h2v-magnify { cursor:zoom-in; width:100%; max-width:none; height:100%; background:white; outline-offset:-3px }
+dialog.h2v-preview[open] .h2v-viewport button.h2v-magnify[aria-pressed="true"] { cursor:zoom-out; width:200%; height:200% }
+dialog.h2v-preview .h2v-magnify img { display:block; width:100%; height:100%; margin:0; object-fit:contain; border-radius:0 }

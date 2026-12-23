@@ -57,7 +57,15 @@ def check_page(key):
         assert len(live.select('#contact form#forminator-module-2395')) == 1
         assert len(live.select('#qui-suis-je img')) == 1
     assert len(live.select('.h2v-product')) == (0 if key == 'applications' else 4)
-    assert len(live.select('a[href]')) == len(approved.select('a[href]')) + 3, (key,'unexpected link count')
+    cards = live.select('.h2v-product')
+    for card in cards:
+        assert not card.select('a') and len(card.select('button.h2v-enlarge[aria-haspopup="dialog"]')) == 1
+        assert card.select_one('.h2v-link').get_text(strip=True) == 'Agrandir la photo'
+    assert not live.select('a[href*="modele-hydrogen_energy"]')
+    if cards:
+        assert page.select('script[src*="h2evo-navigation/previews.js"]')
+        assert page.select('link[href*="h2evo-navigation/previews.css"]')
+    assert len(live.select('a[href]')) == len(approved.select('a[href]')) + 3 - len(cards), (key,'unexpected link count')
     print('OK', record, path, flush=True)
 
 

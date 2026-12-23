@@ -16,6 +16,12 @@ The plugin matches these card destinations by menu item ID. Deleting and recreat
 
 The parent **Applications** opens the landing page. The arrow opens a separate submenu. Escape closes it. Contact scrolls to the form on the homepage and opens `/contact/` on other pages. Deactivating the plugin leaves the published blocks’ fallback links in place, without the CMS dropdown or card synchronization.
 
+## Machine photos
+
+H2-Evo Navigation 1.1.1 turns the existing four cards on the homepage and five service pages into **Agrandir la photo** buttons during server rendering. [The PHP filter](h2evo-navigation/previews.php) only adapts the original product markup. [The browser script](h2evo-navigation/previews.js) opens the same image in a native dialog. Select the image to magnify it again. Close with the × button, Escape or a click outside. Focus and scroll return to the original card. The dialog needs JavaScript. The 358 × 358 KK404 image has less detail than the other originals.
+
+The stored release blocks remain unchanged to preserve their checksums and the original rollback. Disabling this plugin or reverting to 1.0.0 restores the old product links. Keep the plugin active. A later rebuild should retain the filter or render the preview buttons directly. The plugin upgrade requires no new page publication or menu changes.
+
 ## Published records
 
 | Page | Approved source | Public page ID | URL |
@@ -38,11 +44,12 @@ From the repository root, use PHP 8.3 CLI, PowerShell 7.5+, Python with Requests
 .\hosted\Build-Site.ps1
 python -B .\hosted\test_site.py
 .\hosted\release\Build-Release.ps1
+python -B .\hosted\release\test_previews.py
 Get-FileHash -LiteralPath .\.local\h2evo-navigation.zip -Algorithm SHA256
 python -B .\hosted\release\check_public.py
 ```
 
-The first build creates the historical inputs in `.local/site`. The release build checks the seven approved SHA-256 hashes, converts preview links to their public URLs, writes the fallback blocks to `.local/production` and packages only the seven plugin files in `.local/h2evo-navigation.zip`. It performs no site writes. The public check compares anonymous responses to the release baseline, including URLs, page IDs, styles, section order, headings, images, contact form, navigation and card links. Intentional CMS changes can cause baseline differences. No test message is sent.
+The first build creates the historical inputs in `.local/site`. The release build checks the seven approved SHA-256 hashes, converts preview links to public URLs, writes the fallback blocks to `.local/production` and packages only the allowlisted plugin files in `.local/h2evo-navigation.zip`. It performs no site writes. The offline photo test checks all 24 buttons at two screen sizes. Use `--php` to pass the PHP executable if needed. The public check compares anonymous responses to the release baseline, including URLs, page IDs, styles, section order, headings, images, contact form, navigation, photo controls and card links. Intentional CMS changes can cause baseline differences. No test message is sent.
 
 ## Deployment record and rollback
 
