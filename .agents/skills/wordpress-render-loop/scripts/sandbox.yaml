@@ -1,0 +1,49 @@
+# Isolated exercise. No bind mounts, external volumes or pre-existing installation.
+x-db: &db
+  WORDPRESS_DB_HOST: db:3306
+  WORDPRESS_DB_NAME: sandbox
+  WORDPRESS_DB_USER: sandbox
+  WORDPRESS_DB_PASSWORD: ${LOOP_DB:?Use rehearsal.py}
+  WP_ENVIRONMENT_TYPE: local
+  WORDPRESS_CONFIG_EXTRA: |
+    define('DISABLE_WP_CRON', true);
+    define('AUTOMATIC_UPDATER_DISABLED', true);
+services:
+  db:
+    image: mysql:8.4.13
+    environment:
+      MYSQL_DATABASE: sandbox
+      MYSQL_USER: sandbox
+      MYSQL_PASSWORD: ${LOOP_DB:?Use rehearsal.py}
+      MYSQL_ROOT_PASSWORD: ${LOOP_ROOT:?Use rehearsal.py}
+    volumes: ["database:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h127.0.0.1 -usandbox sandbox -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 3s
+      retries: 40
+      timeout: 4s
+  wp:
+    image: wordpress:7.1.4-php8.3-apache
+    environment: *db
+    ports: ["127.0.0.1::80"]
+    volumes: ["files:/var/www/html"]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /var/www/html/wp-config.php && test -f /var/www/html/wp-load.php"]
+      interval: 2s
+      retries: 30
+  wpcli:
+    image: wordpress:cli-2.12.0-php8.3
+    user: "33:33"
+    profiles: ["tools"]
+    working_dir: /var/www/html
+    environment:
+      <<: *db
+      HOME: /tmp
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+    volumes: ["files:/var/www/html"]
+    entrypoint: []
+volumes:
+  database: {}
+  files: {}

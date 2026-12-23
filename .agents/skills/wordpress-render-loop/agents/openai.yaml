@@ -1,0 +1,4 @@
+interface:
+  display_name: "WordPress Render Loop"
+  short_description: "Trace WordPress output across MCP, WP-CLI and the browser"
+  default_prompt: "Use $wordpress-render-loop to compare a WordPress page across PHP, WP-CLI, Elementor MCP and a signed-out browser before changing it."

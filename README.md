@@ -2,6 +2,11 @@
 
 H2-Evo is the first site in this repository. [Production deployment and rollback](hosted/release/README.md) covers the seven live pages and their WordPress Nav menu. Git and Docker are separate from the hosted WordPress deployment.
 
+## Focused WordPress skills
+
+- [WordPress Render Loop](.agents/skills/wordpress-render-loop/SKILL.md) compares WP-CLI, the WordPress MCP Adapter, Elementor and the rendered page. It distinguishes local experiments from the actual hosted deployment.
+- [WordPress Responsive Components](.agents/skills/wordpress-responsive-components/SKILL.md) explains the H2-Evo design decisions and includes two runnable PHP page compositions with shared components, responsive checks and a reproducible regression.
+
 ## Reuse this workflow on another site
 
 The [WordPress Site Delivery skill](.agents/skills/wordpress-site-delivery/SKILL.md) contains a standalone PHP example, PowerShell scripts, a single-page HTML inventory and a Playwright layout checker. Its sample runs locally without WordPress or credentials. Start a Codex session in this repository and ask `$wordpress-site-delivery to audit the current header and catalogue, measure the grid and propose changes before deployment.` To take the skill to another repo, copy the entire `.agents/skills/wordpress-site-delivery` directory, including its four sample assets.

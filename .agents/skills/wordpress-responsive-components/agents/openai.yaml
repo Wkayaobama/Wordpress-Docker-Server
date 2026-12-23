@@ -1,0 +1,4 @@
+interface:
+  display_name: "WordPress Responsive Components"
+  short_description: "Build and test responsive PHP components for WordPress"
+  default_prompt: "Use $wordpress-responsive-components to measure my existing design, plan reusable PHP sections and check a responsive preview."

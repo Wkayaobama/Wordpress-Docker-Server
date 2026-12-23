@@ -1,0 +1,40 @@
+{
+  "intro": {
+    "label": "Pocket sketchbook",
+    "title": "A walk in four sketches",
+    "copy": "Take a pencil and a folded sheet of paper. At each stop, fill one panel with something you usually walk past.",
+    "action": "Choose a sketch"
+  },
+  "grid": {
+    "label": "Field exercises",
+    "title": "Four ways to look",
+    "cards": [
+      {
+        "title": "The frame",
+        "prompt": "Pick a view",
+        "tip": "Look through a gap between two trees. Draw only the shapes that touch the edges of the gap."
+      },
+      {
+        "title": "A single line",
+        "prompt": "Trace a roof",
+        "tip": "Follow the skyline with your pencil. Keep the tip on the paper until the line reaches the other side."
+      },
+      {
+        "title": "Light & shade",
+        "prompt": "Map a shadow",
+        "tip": "Find a patch of shade on the path. Draw its outline, then fill it with close parallel strokes."
+      },
+      {
+        "title": "Near and far",
+        "prompt": "Layer the scene",
+        "tip": "Make a bold mark for a nearby branch. Use a lighter touch for a tree in the distance."
+      }
+    ]
+  },
+  "outro": {
+    "label": "Back at home",
+    "title": "Unfold the page",
+    "copy": "Lay the four drawings side by side. Which small detail brings the walk back most clearly? Write a sentence about it on the reverse.",
+    "action": "Revisit the exercises"
+  }
+}
