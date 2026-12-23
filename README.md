@@ -1,6 +1,6 @@
 # Wordpress-Docker-Server
 
-H2-Evo is the first site in this repository. [Production deployment and rollback](hosted/release/README.md) covers the seven live pages and their WordPress Nav menu. Git and Docker are separate from the hosted WordPress deployment.
+H2-Evo is the first site in this repository. [Production deployment and rollback](hosted/release/README.md) covers the seven original pages and the WordPress Nav menu. [Boutique and the portable generator](hosted/shop/README.md) covers the two additional public pages, their reusable components and link checks. Git and Docker are separate from the hosted WordPress deployment.
 
 ## Practice locally
 

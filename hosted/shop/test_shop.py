@@ -17,7 +17,13 @@ def check_export(name, others):
     assert len(doc.select('h1')) == len(doc.select('main')) == 1
     assert not doc.select('form, script, iframe, [href*="modele-hydrogen"]')
     assert all(tag['src'].startswith('https://www.h2-evo.com/wp-content/uploads/') for tag in doc.select('img'))
-    assert [a['href'] for a in doc.select('a[href*="preview=true"]')] == [others]
+    preview = 'preview=true' in others
+    assert [a['href'] for a in doc.select('a[href*="preview=true"]')] == ([others] if preview else [])
+    assert [a['href'] for a in doc.select('main a.shop-info, main a.shop-back')] == [others]
+    nav = doc.select('#h2v-navigation .h2v-entry > a')
+    assert len(nav)==6 and nav[-2]['href']=='https://www.h2-evo.com/boutique/' and nav[-1]['href']==CONTACT
+    assert nav[-2]['aria-current']==('page' if name=='boutique' else 'location')
+    assert len(doc.select('.shop-topics li'))==(4 if name=='boutique' else 0)
 
 
 def test_zoom(page, button):
@@ -57,6 +63,11 @@ def review(browser, name):
         if gallery:
             x = page.locator('.shop-card').evaluate_all('els=>els.map(e=>e.getBoundingClientRect().x)')
             assert len(set(x)) == (1 if width<560 else 2 if width<1024 else 4), width
+            intro = page.locator('.shop-topics li').evaluate_all('els=>els.map(e=>e.getBoundingClientRect().x)')
+            assert len(intro)==4 and set(intro)==set(x), width
+            if width < 560:
+                page.locator('.shop-skip').press('Enter')
+                assert page.url.endswith('#modeles') and page.locator('#modeles').evaluate('e=>e===document.activeElement')
             assert page.locator('[data-model="KK402"] a.shop-info').count() == 1
             assert page.locator('main [data-model] a').count() == 1
         else:
@@ -90,7 +101,10 @@ def review(browser, name):
 
 if __name__ == '__main__':
     import sys
-    if sys.argv[1:]:
+    if sys.argv[1:] == ['--public']:
+        check_export('boutique','https://www.h2-evo.com/generateur-portable-kk402-prt/')
+        check_export('portable','https://www.h2-evo.com/boutique/')
+    elif sys.argv[1:]:
         shop, portable = sys.argv[1:]
         assert shop != portable and shop.isdigit() and portable.isdigit()
         for key, other in [('boutique',portable), ('portable',shop)]:

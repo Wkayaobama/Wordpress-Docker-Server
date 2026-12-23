@@ -17,7 +17,12 @@ function shopData(string $path): array {
 $dest = dirname(__DIR__,2).'/.local/shop';
 if (!is_dir($dest) && !mkdir($dest,0700,true)) { throw new \RuntimeException('Cannot create preview folder.'); }
 $menu = shopData('../site/menu.json');
+$contact = $menu['contact'];
+unset($menu['contact']);
+$menu['boutique'] = ['Boutique','/boutique/'];
+$menu['contact'] = $contact;
 $copy = shopData('portable.json');
+$copy['introduction'] = shopData('introduction.json');
 $models = [];
 foreach (shopData('../catalogue/models.json') as $model) {
     $id = substr($model['code'],0,5);
@@ -32,9 +37,10 @@ $pages = [
     'boutique'=>['Boutique','boutique','portable'],
     'portable'=>['Générateur portable KK402 PRT','generateur-portable-kk402-prt','boutique']
 ];
-// No published routes. Provide the two reviewed draft IDs to generate hosted fragments.
+// --public changes link targets only. The build never publishes or authenticates.
+$public=$argc===2 && $argv[1]==='--public';
 $ids=[];
-if ($argc!==1) {
+if (!$public && $argc!==1) {
     if ($argc!==3 || $argv[1]===$argv[2] || !preg_match('/^[1-9][0-9]*$/D',$argv[1]) || !preg_match('/^[1-9][0-9]*$/D',$argv[2])) {
         throw new \InvalidArgumentException('Expected two different positive IDs, gallery then product.');
     }
@@ -50,16 +56,18 @@ foreach ($pages as $key=>[$title,$slug,$other]) {
     $html = '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'.
         '<title>'.esc($title).'</title><style>body{margin:0}'.$fonts.$css.'</style><body>'.$local.'</body></html>';
     if (file_put_contents($dest.'/'.$key.'.html',$html)===false) { throw new \RuntimeException($key); }
-    if ($ids) {
-        $url = ORIGIN.'/?page_id='.$ids[$other].'&preview=true';
+    if ($ids || $public) {
+        $url = $public ? ORIGIN.'/'.$pages[$other][1].'/' : ORIGIN.'/?page_id='.$ids[$other].'&preview=true';
         $draft = draft($title,$slug,$css,shopPage($key,$models,$menu,$copy,$url,false));
-        if (str_contains($draft['content'],'/modele-hydrogen') || substr_count($draft['content'],'&amp;preview=true')!==1) {
-            throw new \RuntimeException('Check preview links.');
+        if (str_contains($draft['content'],'/modele-hydrogen')
+            || substr_count($draft['content'],'&amp;preview=true')!==($public?0:1)
+            || ($public && str_contains($draft['content'],'?page_id='))) {
+            throw new \RuntimeException('Check shop links.');
         }
         saveDraft($dest.'/'.$key,$draft);
         $cards .= reviewCard($key,$draft,'');
     }
-    echo $key.($ids ? ' + unpublished WordPress block' : ' local only').PHP_EOL;
+    echo $key.($public ? ' + WordPress block with public links' : ($ids ? ' + draft links' : ' local only')).PHP_EOL;
 }
 if ($cards !== '') {
     $review = str_replace('La navigation principale ouvre les aperçus locaux, sauf le lien vers la page Contact. Les formulaires sont désactivés.',

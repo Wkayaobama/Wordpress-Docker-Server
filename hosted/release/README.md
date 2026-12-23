@@ -2,6 +2,8 @@
 
 The [live homepage](https://www.h2-evo.com/) and [Applications](https://www.h2-evo.com/applications/) display the published designs. Use those URLs in place of old review links. Page 6 remains the WordPress front page. The active theme remains Hello Elementor Child. The seven pages use Elementor Canvas with one editable Custom HTML block each. The navigation plugin reads the existing WordPress menu at render time.
 
+The later [Boutique and portable product release](../shop/README.md) adds two public pages. Nav item 2573 points to [Boutique](https://www.h2-evo.com/boutique/) before Contact. The original seven-page artifacts remain unchanged. The public checker includes the additional menu entry. Run `python -B .\hosted\shop\check_public.py` to verify the new routes and all nine H2-Evo headers.
+
 ## Edit the three custom links
 
 In [Appearance → Menus](https://www.h2-evo.com/wp-admin/nav-menus.php), open **Nav**. Expand **Applications**, then edit the URL of the relevant **Lien personnalisé** in place. Save the menu. Check both the dropdown and the matching card on Applications in a signed-out window.

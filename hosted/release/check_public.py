@@ -52,7 +52,9 @@ def check_page(key):
             return [' '.join(e.get_text(' ',strip=True).split()) for e in section.select(selector)
                     if not e.find_parent(class_='h2v-form')]
         assert texts(live) == texts(approved), (key, selector)
-    assert public_links(live, '.h2v-entry > a') == public_links(approved, '.h2v-nav > a'), (key, 'header')
+    header = public_links(approved, '.h2v-nav > a')
+    header.insert(-1, ('Boutique', BASE + '/boutique/'))
+    assert public_links(live, '.h2v-entry > a') == header, (key, 'header')
     expected_children = [(name, BASE + PAGES[name.lower()][1]) for name in CHILDREN]
     assert public_links(live, '.h2v-submenu a') == expected_children, (key, 'submenu')
     assert len(live.select('.h2v-nav [aria-current="page"]')) == 1, (key, 'current link')
@@ -70,7 +72,7 @@ def check_page(key):
     if cards:
         assert page.select('script[src*="h2evo-navigation/previews.js"]')
         assert page.select('link[href*="h2evo-navigation/previews.css"]')
-    assert len(live.select('a[href]')) == len(approved.select('a[href]')) + 3 - len(cards), (key,'unexpected link count')
+    assert len(live.select('a[href]')) == len(approved.select('a[href]')) + len(CHILDREN) + 1 - len(cards), (key,'unexpected link count')
     print('OK', record, path, flush=True)
 
 
