@@ -1,0 +1,13 @@
+#h2v-page .h2v-guide { padding-bottom:var(--space) }
+#h2v-page .h2v-guide-layout { display:grid; grid-template-columns:4fr 7fr; gap:clamp(32px,6vw,88px); border-top:1px solid var(--rule); padding-top:clamp(32px,4vw,56px) }
+#h2v-page .h2v-guide h2 { font:600 clamp(28px,3vw,40px)/1.2 var(--serif) }
+#h2v-page .h2v-questions details { padding:0; margin:0; border:0; border-bottom:1px solid var(--rule) }
+#h2v-page .h2v-questions summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; padding:14px 0; cursor:pointer; list-style:none; font:500 18px/1.4 var(--sans) }
+#h2v-page .h2v-questions summary::-webkit-details-marker { display:none }
+#h2v-page .h2v-questions summary::after { content:"+"; color:var(--action); font:400 26px/1 var(--sans) }
+#h2v-page .h2v-questions [open] summary::after { content:"−" }
+#h2v-page .h2v-questions summary:focus-visible { outline:3px solid var(--action); outline-offset:3px }
+#h2v-page .h2v-questions p { padding-bottom:22px; color:var(--quiet); line-height:1.65; max-width:65ch }
+@media (max-width:860px) {
+  #h2v-page .h2v-guide-layout { grid-template-columns:100%; gap:16px }
+}

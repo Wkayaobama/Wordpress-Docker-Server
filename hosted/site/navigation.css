@@ -18,5 +18,5 @@
   #h2v-page .h2v-nav { display:none; grid-column:1/-1; padding:12px 0 4px; gap:4px 12px; grid-template-columns:1fr 1fr }
   #h2v-page .h2v-toggle[open] + .h2v-nav { display:grid }
   #h2v-page .h2v-nav a:not(:last-child) { border-bottom:1px solid var(--rule) }
-  #h2v-page .h2v-nav a:last-child { padding:0 12px }
+  #h2v-page .h2v-nav a:last-child { grid-column:1/-1; padding:0 12px; margin-top:8px }
 }

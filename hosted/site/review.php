@@ -1,10 +1,11 @@
 <?php
 namespace H2Evo\Catalogue;
 
-// Only the Applications review path crosses between unpublished pages.
+// Keep navigation inside the signed-in reviews until the public pages are ready.
 // Remove the matching entry once its public destination has been verified.
 function reviewLink(string $key, string $path, bool $offline): string {
-    $ids = ['applications'=>2528, 'wellness'=>2519, 'sport'=>2517, 'gaming'=>2523];
+    $ids = ['accueil'=>2511, 'sante'=>2514, 'applications'=>2528, 'naturopathie'=>2521,
+            'wellness'=>2519, 'sport'=>2517, 'gaming'=>2523];
     if (!isset($ids[$key])) { return localLink($path); }
     if ($offline) { return $key.'.html'; }
     return esc(ORIGIN.'/?page_id='.$ids[$key].'&preview=true');
@@ -38,7 +39,7 @@ function reviewIndex(string $cards): string {
     code{display:block;color:#496171}a{display:inline-block;color:#006882;margin:20px 0;font-weight:600}summary{cursor:pointer;padding:12px 0;border-top:1px solid #d6e5e9}
     textarea{width:100%;height:220px;font:13px/1.45 monospace}
     </style><h1>H₂-Evo · Revue des pages</h1>
-    <p>Le parcours Applications ouvre les aperçus locaux de Wellness, Sport et Gaming. Les autres pages du menu sont publiques. Les formulaires sont désactivés.</p>
+    <p>La navigation principale ouvre les aperçus locaux, sauf le lien vers la page Contact. Les formulaires sont désactivés.</p>
     <main>$cards</main></html>
     HTML;
 }

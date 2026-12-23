@@ -1,56 +1,38 @@
 {
-  "esthetique": {
-    "title": "Soins esthétiques",
-    "label": "Hydrogène et soins de la peau",
-    "intro": "Comment se déroule un soin du visage à l’hydrogène moléculaire ? Découvrez les gestes du soin et les ingrédients utilisés.",
-    "image": "/wp-content/uploads/2022/04/head-massage-ayurveda-relaxation-3530560-1024x682.jpg",
-    "alt": "Massage de la tête dans un cadre de soin",
-    "topics": [
-      {
-        "title": "Votre peau",
-        "body": "Peau sèche, inconfort ou changement de texture au fil du temps ? Lors de la consultation, décrivez ce que vous ressentez et les produits que vous utilisez déjà."
-      },
-      {
-        "title": "Le soin du visage",
-        "body": "La vidéo de la page d’accueil montre le passage de l’appareil sur le visage. Vous pouvez y observer le geste et les zones travaillées."
-      },
-      {
-        "title": "Les ingrédients",
-        "body": "Acide hyaluronique, vitamine C, peptides… Demandez quels ingrédients entrent dans la composition du soin qui vous intéresse."
-      }
-    ],
-    "links": [
-      {
-        "title": "La préservation du capital beauté",
-        "path": "/preserving-your-youthful-capital-starts-now/"
-      },
-      {
-        "title": "Une peau hydratée",
-        "path": "/nourish-your-skin-deeply-and-prevent-skin-dryness/"
-      }
-    ]
-  },
   "sante": {
     "title": "Santé",
-    "label": "Hydrogène et santé",
-    "intro": "Vous vous interrogez sur l’hydrogène moléculaire, le sommeil ou le fonctionnement d’un générateur ? Préparez vos questions avant un rendez-vous.",
+    "label": "Hydrogène moléculaire",
+    "intro": "Vous avez entendu parler de l’hydrogène et du sommeil ? Voici les questions à poser à votre médecin et celles que vous pouvez adresser à l’équipe H₂-Evo.",
     "image": "/wp-content/uploads/2022/05/doctor-patient-handshake-5835366-768x512.jpg",
     "alt": "Poignée de main entre un médecin et un patient",
     "topics": [
       {
-        "title": "Le principe",
-        "body": "Un générateur produit de l’hydrogène moléculaire, aussi appelé H₂. L’inhalation et l’eau enrichie en hydrogène correspondent à deux usages distincts."
+        "title": "Les usages",
+        "body": "Quelle différence y a-t-il entre l’eau enrichie en hydrogène et l’inhalation ? Demandez à voir le matériel prévu pour chaque usage."
       },
       {
         "title": "Le sommeil",
-        "body": "Pour vos questions sur le sommeil, distinguez les caractéristiques de l’appareil des effets attendus sur votre santé. Un professionnel de santé pourra vous aider à examiner ces derniers."
+        "body": "Endormissement difficile, réveils nocturnes ou fatigue au réveil ? Notez ce que vous observez et depuis quand pour en parler à votre médecin."
       },
       {
-        "title": "Le rendez-vous",
-        "body": "L’équipe H₂-Evo peut préciser le rôle de chaque accessoire, les différences entre modèles et les conditions d’entretien. Pensez à signaler le modèle qui vous intéresse."
+        "title": "Le matériel",
+        "body": "Pour comparer deux générateurs, demandez quels accessoires sont fournis, comment les entretenir et à quelle fréquence les remplacer."
       }
     ],
-    "links": []
+    "links": [],
+    "guide": {
+      "title": "À qui poser vos questions ?",
+      "questions": [
+        [
+          "Que demander à mon médecin ?",
+          "Si un témoignage sur le sommeil a retenu votre attention, apportez-le en consultation. Demandez quelles études existent et si leurs résultats peuvent s’appliquer à votre situation."
+        ],
+        [
+          "Que demander à H₂-Evo ?",
+          "Indiquez le modèle qui vous intéresse. Nous pouvons vous montrer ses commandes, vous présenter les accessoires et vous expliquer ce que comprend le prix annoncé."
+        ]
+      ]
+    }
   },
   "sport": {
     "title": "Sport",
@@ -112,25 +94,38 @@
   },
   "naturopathie": {
     "title": "Naturopathie",
-    "label": "Hydrogène et pratiques de bien-être",
-    "intro": "Vous envisagez d’intégrer un générateur d’hydrogène à votre cabinet ? L’espace disponible et le nombre de personnes accueillies orientent le choix du matériel.",
+    "label": "Hydrogène en cabinet",
+    "intro": "Vous souhaitez intégrer un générateur d’hydrogène à votre pratique de naturopathe ? Partons de votre espace de travail et du déroulement de vos séances.",
     "image": "/wp-content/uploads/2024/07/candice-picard-1057183-unsplash-1024x683.jpg",
     "alt": "Femme assise dans un canapé avec une tasse à la main",
     "topics": [
       {
         "title": "Au cabinet",
-        "body": "Où installer l’appareil et ranger les accessoires ? Indiquez les dimensions de votre espace et la manière dont vous organisez vos rendez-vous."
-      },
-      {
-        "title": "En groupe",
-        "body": "Une séance collective demande une organisation différente. Vérifiez avec l’équipe le nombre de postes disponibles et les accessoires individuels nécessaires."
+        "body": "Mesurez la surface disponible près du fauteuil et prévoyez une place pour ranger les accessoires entre deux rendez-vous."
       },
       {
         "title": "En individuel",
-        "body": "Un accompagnement en cabinet et un usage à domicile impliquent des besoins différents. Demandez une présentation des commandes et des opérations d’entretien propres au modèle choisi."
+        "body": "Pour une séance en tête-à-tête, demandez à essayer les commandes de l’appareil depuis votre place habituelle dans le cabinet."
+      },
+      {
+        "title": "En groupe",
+        "body": "Combien de personnes accueillez-vous en même temps ? Vérifiez avec l’équipe le nombre de postes nécessaires et les accessoires à prévoir pour chacun."
       }
     ],
-    "links": []
+    "links": [],
+    "guide": {
+      "title": "Préparer une démonstration",
+      "questions": [
+        [
+          "Que faut-il apporter ?",
+          "Un croquis de votre cabinet avec ses dimensions suffit. Si vous intervenez aussi à domicile, précisez ce que vous transportez déjà entre deux consultations."
+        ],
+        [
+          "Que vérifier pendant la démonstration ?",
+          "Demandez à voir comment installer les accessoires, les ranger et les entretenir. Vous pourrez ainsi estimer le temps à prévoir entre deux séances."
+        ]
+      ]
+    }
   },
   "gaming": {
     "title": "Gaming",

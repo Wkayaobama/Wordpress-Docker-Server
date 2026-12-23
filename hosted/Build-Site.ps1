@@ -10,6 +10,7 @@ $pages = Get-Content -LiteralPath "$PSScriptRoot/sections/pages.json" -Raw | Con
 $services = Get-Content -LiteralPath "$PSScriptRoot/site/services.json" -Raw | ConvertFrom-Json
 $media = @('/wp-content/uploads/2023/04/h22.png','/wp-content/uploads/2023/04/h2.png','/wp-content/uploads/2023/04/jong-marshes-79mNMAvSORg-unsplash.jpg')
 $media += $services.PSObject.Properties.Value.image
+$media += (Get-Content -LiteralPath "$PSScriptRoot/site/biography.json" -Raw | ConvertFrom-Json).portrait
 foreach ($page in $pages.PSObject.Properties.Value) {
     foreach ($asset in $page.features.assets) { $media += '/wp-content/uploads/'+$asset.path }
 }

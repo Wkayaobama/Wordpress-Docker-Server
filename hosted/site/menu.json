@@ -1,6 +1,5 @@
 {
   "accueil": ["Accueil", "/"],
-  "esthetique": ["Services", "/beauty/"],
   "sante": ["Santé", "/wellness-2/"],
   "applications": ["Applications", "/applications/", {
     "wellness": ["Wellness", "/wellness/"],

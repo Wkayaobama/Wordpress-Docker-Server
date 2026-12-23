@@ -17,7 +17,7 @@ $pages['biography'] = dataFile('biography');
 $pages['applications'] = dataFile('applications');
 $services = dataFile('services');
 $destinations = $menu + $menu['applications'][2];
-if (count($services)!==6 || count($menu)!==6 || count($menu['applications'][2])!==3 || count($models)!==4) {
+if (count($services)!==5 || count($menu)!==5 || count($menu['applications'][2])!==3 || count($models)!==4) {
     throw new \RuntimeException('Unexpected service, menu or catalogue data.');
 }
 $shared = file_get_contents(__DIR__.'/../catalogue/catalogue.css');
@@ -43,12 +43,14 @@ foreach ($manifest as $key=>[$title,$slug]) {
     $source = $shared.($key==='catalogue'?'':$features).$navigation.($existing?'':$site);
     if ($key==='applications') { $source .= file_get_contents(__DIR__.'/applications.css'); }
     if ($key==='accueil') { $source .= file_get_contents(__DIR__.'/biography.css'); }
+    if (isset($services[$key]['guide'])) { $source .= file_get_contents(__DIR__.'/guide.css'); }
     $css = str_replace(['#h2v-catalogue','#h2v-page'],'#h2v-'.$key,$source);
     $markup = sitePage($key,$menu,$pages,$services,$models,false);
     $draft = draft($title,$slug,$css,$markup);
     if (substr_count($markup,'class="h2v-nav"')!==1 ||
         substr_count($markup,'class="h2v-app-link"')!==($key==='applications'?3:0) ||
         substr_count($markup,'id="qui-suis-je"')!==(int)($key==='accueil') ||
+        substr_count($markup,'class="h2v-guide"')!==(int)in_array($key,['sante','naturopathie'],true) ||
         substr_count($markup,'[forminator_form')!==(int)in_array($key,['accueil','catalogue'],true)) {
         throw new \RuntimeException('Review menu or form count.');
     }

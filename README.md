@@ -4,7 +4,7 @@ H2-Evo is the first site in this repository. The project keeps the hosted WordPr
 
 ## Review the assembled site
 
-Start with the [full review workflow](hosted/site/README.md) for the homepage, six service pages and three earlier previews with the shared navigation. Use PowerShell 7.5 or later and PHP 8.3 CLI. The first build downloads the existing public media and review fonts.
+Start with the [full review workflow](hosted/site/README.md) for the homepage, Applications, five service pages and three earlier previews with the shared navigation. Use PowerShell 7.5 or later and PHP 8.3 CLI. The first build downloads the existing public media and review fonts.
 
 ```powershell
 .\hosted\Build-Site.ps1

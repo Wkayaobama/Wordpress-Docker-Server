@@ -53,13 +53,14 @@ function hero(bool $offline): void { ?>
     </section>
 <?php }
 
-function biography(array $bio): void {
+function biography(array $bio, bool $offline): void {
     if (count($bio['paragraphs'])!==5) { throw new \RuntimeException('Check biography source.'); } ?>
     <section class="h2v-bio" id="qui-suis-je" aria-labelledby="h2v-bio-title">
         <div class="h2v-frame h2v-bio-layout">
             <div class="h2v-bio-title">
                 <h2 id="h2v-bio-title"><?=esc($bio['title'])?></h2>
-                <span>Roberto Esposito</span>
+                <span><?=esc($bio['name'])?></span>
+                <img src="<?=coverUrl($bio['portrait'],$offline)?>" width="640" height="640" loading="lazy" alt="<?=esc($bio['name'])?>">
             </div>
             <div class="h2v-story">
 <?php foreach ($bio['paragraphs'] as $text): ?>
@@ -76,7 +77,7 @@ function homepage(array $pages,array $models,array $images,string $form,bool $of
     $intro['localContact'] = true;
     feature($intro,1,$offline);
     about($pages['presentation']);
-    biography($pages['biography']);
+    biography($pages['biography'],$offline);
     productGrid($models,$images);
     foreach ($pages['services']['features'] as $i=>$item) { feature($item,$i+2,$offline); }
     contact($form);
@@ -106,6 +107,25 @@ function applicationIndex(array $copy,array $destinations,array $services,bool $
     </div>
 <?php }
 
+function appointmentGuide(array $guide): void { ?>
+    <section class="h2v-guide" aria-labelledby="h2v-guide-title">
+        <div class="h2v-frame h2v-guide-layout">
+            <div>
+                <p class="h2v-kicker">Avant votre rendez-vous</p>
+                <h2 id="h2v-guide-title"><?=esc($guide['title'])?></h2>
+            </div>
+            <div class="h2v-questions">
+<?php foreach ($guide['questions'] as [$question,$answer]): ?>
+                <details>
+                    <summary><?=esc($question)?></summary>
+                    <p><?=esc($answer)?></p>
+                </details>
+<?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+<?php }
+
 function service(string $key,array $record): void { ?>
     <section class="h2v-feature h2v-service" aria-labelledby="h2v-service-title">
         <div class="h2v-frame h2v-pair">
@@ -129,7 +149,8 @@ function service(string $key,array $record): void { ?>
         </section>
 <?php endforeach; ?>
     </div>
-<?php if ($record['links']): ?>
+<?php if (isset($record['guide'])) { appointmentGuide($record['guide']); }
+if ($record['links']): ?>
     <section class="h2v-frame h2v-reading">
         <h2>Pour aller plus loin</h2>
 <?php foreach ($record['links'] as $link): ?>
