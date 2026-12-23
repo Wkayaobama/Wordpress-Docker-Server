@@ -1,0 +1,27 @@
+{
+  "slug": "atelier",
+  "lang": "fr",
+  "brand": "Atelier du Lac",
+  "title": "Trouver un atelier",
+  "intro": "Choisissez une activité selon le temps dont vous disposez.",
+  "section": "Au programme",
+  "cards": [
+    {
+      "title": "Initiation",
+      "body": "Une première séance pour découvrir les outils et les matériaux."
+    },
+    {
+      "title": "Atelier libre",
+      "body": "Une matinée pour avancer sur un projet personnel."
+    },
+    {
+      "title": "Stage en groupe",
+      "body": "Deux journées pour concevoir et fabriquer une pièce ensemble."
+    }
+  ],
+  "palette": {
+    "ink": "#102e3a",
+    "paper": "#f0f7f8",
+    "accent": "#00677a"
+  }
+}

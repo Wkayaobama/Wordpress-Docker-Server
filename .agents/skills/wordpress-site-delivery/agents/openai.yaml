@@ -1,0 +1,4 @@
+interface:
+  display_name: "WordPress Site Delivery"
+  short_description: "Audit layouts, build reusable pages and verify releases"
+  default_prompt: "Use $wordpress-site-delivery to audit my WordPress site and plan a reusable, measurable redesign before making changes."

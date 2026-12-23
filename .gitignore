@@ -9,6 +9,12 @@
 .private/
 .codex/
 assets/
+!/.agents/skills/wordpress-site-delivery/assets/
+/.agents/skills/wordpress-site-delivery/assets/*
+!/.agents/skills/wordpress-site-delivery/assets/example.json
+!/.agents/skills/wordpress-site-delivery/assets/layout.json
+!/.agents/skills/wordpress-site-delivery/assets/h2evo-layout.json
+!/.agents/skills/wordpress-site-delivery/assets/starter.css
 *.zip
 *.pdf
 wpvivid_package_info.json

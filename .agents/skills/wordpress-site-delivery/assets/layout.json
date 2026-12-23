@@ -1,0 +1,58 @@
+{
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "elements": {
+    "hero": {
+      "selector": ".wd-hero",
+      "count": 1,
+      "minHeight": 210,
+      "maxHeight": 460
+    },
+    "frame": {
+      "selector": ".wd-section",
+      "count": 1,
+      "minGutter": 16,
+      "centered": true
+    },
+    "title": {
+      "selector": "h1",
+      "count": 1,
+      "color": "#102e3a",
+      "font": "Georgia"
+    },
+    "grid": {
+      "selector": ".wd-grid",
+      "count": 1,
+      "columns": {
+        "0": 1,
+        "720": 2,
+        "1024": 3
+      }
+    },
+    "card": {
+      "selector": ".wd-card",
+      "count": 3
+    }
+  },
+  "noOverlap": [
+    [
+      "hero",
+      "grid"
+    ],
+    [
+      "card",
+      "card"
+    ]
+  ],
+  "alignLeft": [
+    [
+      "frame",
+      "grid"
+    ]
+  ]
+}

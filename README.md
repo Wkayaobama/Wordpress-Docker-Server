@@ -2,6 +2,35 @@
 
 H2-Evo is the first site in this repository. [Production deployment and rollback](hosted/release/README.md) covers the seven live pages and their WordPress Nav menu. Git and Docker are separate from the hosted WordPress deployment.
 
+## Reuse this workflow on another site
+
+The [WordPress Site Delivery skill](.agents/skills/wordpress-site-delivery/SKILL.md) contains a standalone PHP example, PowerShell scripts, a single-page HTML inventory and a Playwright layout checker. Its sample runs locally without WordPress or credentials. Start a Codex session in this repository and ask `$wordpress-site-delivery to audit the current header and catalogue, measure the grid and propose changes before deployment.` To take the skill to another repo, copy the entire `.agents/skills/wordpress-site-delivery` directory, including its four sample assets.
+
+From the checkout root, use PowerShell 7.5+, PHP 8.3 CLI, Python 3.10+ and Chrome or Playwright Chromium.
+
+```powershell
+$skill = '.\.agents\skills\wordpress-site-delivery'
+python -m venv .venv
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip install beautifulsoup4 playwright
+# Skip the next line if Chrome is installed
+& $py -m playwright install chromium
+& "$skill\scripts\Test-Workflow.ps1" -Python $py -Screenshots
+Start-Process -FilePath .\.local\site-delivery\preview.html
+```
+
+The script renders twice, checks for identical output, inventories the HTML and measures the layout at five widths. Inspect `.local/site-delivery/layout.json` and `inventory.json`. Adapt copies of [example.json](.agents/skills/wordpress-site-delivery/assets/example.json) and [layout.json](.agents/skills/wordpress-site-delivery/assets/layout.json) using `-Data` and `-Contract`. Keep rule files outside the output directory. Pass `-Php` if the executable is outside PATH.
+
+| Task | Guide |
+| --- | --- |
+| Inventory a page, preserve existing components and turn design decisions into checks | [Design rules](.agents/skills/wordpress-site-delivery/references/design-rules.md) |
+| Measure dimensions, grids, fonts, gaps and collisions, including 12 H2-Evo widths | [Layout checks](.agents/skills/wordpress-site-delivery/references/layout-audit.md) |
+| Reproduce the PHP builds, preview pages, CMS menu, logo, zoom and rollback | [PHP and PowerShell](.agents/skills/wordpress-site-delivery/references/php-powershell.md) |
+| Connect the Docker sandbox to MCP and inspect Atomic support with WP-CLI | [Elementor, Codex and Claude Code](.agents/skills/wordpress-site-delivery/references/elementor-mcp-cli.md) |
+| Compare existing hosting, child theme deployment and a Linux VPS | [Foxdrive and hosting](.agents/skills/wordpress-site-delivery/references/foxdrive-and-hosting.md) |
+
+The H2-Evo release plugin is specific to its reviewed records and domain. A new project needs its own target mapping, credentials and change approval. The GitHub checkpoint excludes private files, backups, credentials and downloaded media.
+
 ## Review the assembled site
 
 The [review workflow](hosted/site/README.md) reproduces the approved inputs locally. The old draft IDs have been retired. Use the [release build](hosted/release/README.md) for production blocks. Use PowerShell 7.5 or later and PHP 8.3 CLI. The first build downloads the existing public media and review fonts.

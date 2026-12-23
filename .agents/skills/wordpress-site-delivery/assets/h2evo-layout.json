@@ -1,0 +1,81 @@
+{
+  "widths": [320, 390, 559, 560, 740, 741, 768, 999, 1000, 1023, 1024, 1440],
+  "elements": {
+    "hero": {
+      "selector": "#h2v-accueil .h2v-hero",
+      "count": 1,
+      "minHeight": 330,
+      "maxHeight": 500
+    },
+    "title": {
+      "selector": "#h2v-accueil h1",
+      "count": 1,
+      "color": "#ffffff",
+      "font": "Playfair Display SC"
+    },
+    "desktopNav": {
+      "selector": "#h2v-accueil .h2v-nav",
+      "count": {"0": 0, "1000": 1}
+    },
+    "mobileMenu": {
+      "selector": "#h2v-accueil .h2v-toggle > summary",
+      "count": {"0": 1, "1000": 0},
+      "minHeight": 44
+    },
+    "frame": {
+      "selector": "#h2v-accueil .h2v-models > .h2v-frame",
+      "count": 1,
+      "maxWidth": 1140,
+      "minGutter": {"0": 20, "741": 24},
+      "centered": true
+    },
+    "grid": {
+      "selector": "#h2v-accueil .h2v-grid",
+      "count": 1,
+      "columns": {"0": 1, "560": 2, "1024": 4},
+      "columnGap": {"0": 18, "741": 24},
+      "rowGap": {"0": 18, "741": 24}
+    },
+    "card": {
+      "selector": "#h2v-accueil .h2v-grid > .h2v-product",
+      "count": 4,
+      "minWidth": 220
+    },
+    "biography": {
+      "selector": "#h2v-accueil .h2v-bio-layout",
+      "count": 1,
+      "columns": {"0": 1, "741": 2},
+      "centered": true
+    },
+    "portrait": {
+      "selector": "#h2v-accueil .h2v-bio-title img",
+      "count": 1,
+      "minWidth": 230,
+      "maxWidth": 360,
+      "minHeight": 230,
+      "maxHeight": 360
+    },
+    "story": {
+      "selector": "#h2v-accueil .h2v-story",
+      "count": 1,
+      "minWidth": 260
+    },
+    "paragraph": {
+      "selector": "#h2v-accueil .h2v-story > p",
+      "count": 5
+    }
+  },
+  "noOverlap": [
+    ["hero", "biography"],
+    ["portrait", "story"],
+    ["paragraph", "paragraph"],
+    ["biography", "frame"],
+    ["card", "card"]
+  ],
+  "alignLeft": [
+    ["title", "frame"],
+    ["biography", "frame"],
+    ["portrait", "biography"],
+    ["frame", "grid"]
+  ]
+}
