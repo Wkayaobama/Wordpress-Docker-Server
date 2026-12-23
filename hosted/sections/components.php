@@ -46,7 +46,7 @@ function feature(array $item, int $index, bool $offline): void {
                 <p class="h2v-kicker"><?=esc($item['label'])?></p>
                 <<?=$level?> id="<?=$anchor?>"><?=esc($item['title'])?></<?=$level?>>
                 <p class="h2v-lead"><?=esc($item['intro'])?></p>
-                <a class="h2v-action" href="<?=esc(ORIGIN.$item['link'])?>"><?=esc($item['action'])?> <?=icon('arrow')?></a>
+                <a class="h2v-action" href="<?=esc(!empty($item['localContact']) ? '#contact' : ORIGIN.$item['link'])?>"><?=esc($item['action'])?> <?=icon('arrow')?></a>
             </div>
             <div class="h2v-visual h2v-<?=esc($item['media'])?>">
 <?php       visual($item,$offline); ?>

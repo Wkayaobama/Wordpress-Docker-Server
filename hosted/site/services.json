@@ -1,0 +1,157 @@
+{
+  "esthetique": {
+    "title": "Soins esthétiques",
+    "label": "Hydrogène et soins de la peau",
+    "intro": "Comment se déroule un soin du visage à l’hydrogène moléculaire ? Découvrez les gestes du soin et les ingrédients utilisés.",
+    "image": "/wp-content/uploads/2022/04/head-massage-ayurveda-relaxation-3530560-1024x682.jpg",
+    "alt": "Massage de la tête dans un cadre de soin",
+    "topics": [
+      {
+        "title": "Votre peau",
+        "body": "Peau sèche, inconfort ou changement de texture au fil du temps ? Lors de la consultation, décrivez ce que vous ressentez et les produits que vous utilisez déjà."
+      },
+      {
+        "title": "Le soin du visage",
+        "body": "La vidéo de la page d’accueil montre le passage de l’appareil sur le visage. Vous pouvez y observer le geste et les zones travaillées."
+      },
+      {
+        "title": "Les ingrédients",
+        "body": "Acide hyaluronique, vitamine C, peptides… Demandez quels ingrédients entrent dans la composition du soin qui vous intéresse."
+      }
+    ],
+    "links": [
+      {
+        "title": "La préservation du capital beauté",
+        "path": "/preserving-your-youthful-capital-starts-now/"
+      },
+      {
+        "title": "Une peau hydratée",
+        "path": "/nourish-your-skin-deeply-and-prevent-skin-dryness/"
+      }
+    ]
+  },
+  "sante": {
+    "title": "Santé",
+    "label": "Hydrogène et santé",
+    "intro": "Vous vous interrogez sur l’hydrogène moléculaire, le sommeil ou le fonctionnement d’un générateur ? Préparez vos questions avant un rendez-vous.",
+    "image": "/wp-content/uploads/2022/05/doctor-patient-handshake-5835366-768x512.jpg",
+    "alt": "Poignée de main entre un médecin et un patient",
+    "topics": [
+      {
+        "title": "Le principe",
+        "body": "Un générateur produit de l’hydrogène moléculaire, aussi appelé H₂. L’inhalation et l’eau enrichie en hydrogène correspondent à deux usages distincts."
+      },
+      {
+        "title": "Le sommeil",
+        "body": "Pour vos questions sur le sommeil, distinguez les caractéristiques de l’appareil des effets attendus sur votre santé. Un professionnel de santé pourra vous aider à examiner ces derniers."
+      },
+      {
+        "title": "Le rendez-vous",
+        "body": "L’équipe H₂-Evo peut préciser le rôle de chaque accessoire, les différences entre modèles et les conditions d’entretien. Pensez à signaler le modèle qui vous intéresse."
+      }
+    ],
+    "links": []
+  },
+  "sport": {
+    "title": "Sport",
+    "label": "Hydrogène et performance",
+    "intro": "Entre entraînement et compétition, où placer un générateur d’hydrogène ? Comparez les options pour le club, la maison et les déplacements.",
+    "image": "/wp-content/uploads/2022/05/swimmer-swim-road-1678307-1024x613.jpg",
+    "alt": "Photomontage d’un nageur traversant une route au lever du soleil",
+    "topics": [
+      {
+        "title": "À l’entraînement",
+        "body": "Un appareil partagé dans un club et un appareil personnel répondent à des contraintes différentes. Combien de sportifs utiliseront le matériel et dans quel espace ?"
+      },
+      {
+        "title": "Après l’effort",
+        "body": "La récupération est souvent au centre des questions des sportifs. Précisez votre discipline et votre rythme d’entraînement pour préparer l’échange avec H₂-Evo."
+      },
+      {
+        "title": "En déplacement",
+        "body": "La mallette du KK402 PRT se distingue des autres formats de la gamme. Avant un déplacement, renseignez-vous sur son poids, son alimentation et les accessoires à emporter."
+      }
+    ],
+    "links": [
+      {
+        "title": "Articles consacrés au sport",
+        "path": "/category/sport/"
+      }
+    ]
+  },
+  "wellness": {
+    "title": "Wellness",
+    "label": "Bien-être au quotidien",
+    "intro": "Soins du visage à la maison, eau enrichie en hydrogène ou activité physique. Commencez par l’usage qui vous intéresse.",
+    "image": "/wp-content/uploads/2022/04/massage-5578595-scaled-1-768x512.jpg",
+    "alt": "Séance de massage",
+    "topics": [
+      {
+        "title": "Soins à domicile",
+        "body": "Quel matériel faut-il prévoir à la maison ? Comparez les accessoires proposés pour un usage personnel avec le déroulement d’un soin en cabinet."
+      },
+      {
+        "title": "Eau hydrogénée",
+        "body": "Il s’agit d’eau dans laquelle de l’hydrogène moléculaire est dissous. Si cet usage vous intéresse, demandez quels appareils et accessoires sont compatibles."
+      },
+      {
+        "title": "Votre quotidien",
+        "body": "Une installation fixe peut convenir à un espace dédié. Si vous changez souvent de lieu, examinez plutôt l’encombrement du matériel et les possibilités de transport."
+      }
+    ],
+    "links": [
+      {
+        "title": "L’univers des soins esthétiques",
+        "path": "/beauty/"
+      },
+      {
+        "title": "L’univers du sport",
+        "path": "/sport-3/"
+      }
+    ]
+  },
+  "naturopathie": {
+    "title": "Naturopathie",
+    "label": "Hydrogène et pratiques de bien-être",
+    "intro": "Vous envisagez d’intégrer un générateur d’hydrogène à votre cabinet ? L’espace disponible et le nombre de personnes accueillies orientent le choix du matériel.",
+    "image": "/wp-content/uploads/2024/07/candice-picard-1057183-unsplash-1024x683.jpg",
+    "alt": "Femme assise dans un canapé avec une tasse à la main",
+    "topics": [
+      {
+        "title": "Au cabinet",
+        "body": "Où installer l’appareil et ranger les accessoires ? Indiquez les dimensions de votre espace et la manière dont vous organisez vos rendez-vous."
+      },
+      {
+        "title": "En groupe",
+        "body": "Une séance collective demande une organisation différente. Vérifiez avec l’équipe le nombre de postes disponibles et les accessoires individuels nécessaires."
+      },
+      {
+        "title": "En individuel",
+        "body": "Un accompagnement en cabinet et un usage à domicile impliquent des besoins différents. Demandez une présentation des commandes et des opérations d’entretien propres au modèle choisi."
+      }
+    ],
+    "links": []
+  },
+  "gaming": {
+    "title": "Gaming",
+    "label": "Hydrogène et esport",
+    "intro": "Du poste individuel à la salle d’entraînement, découvrez les formats de générateurs H₂-Evo et les questions à poser pour votre installation esport.",
+    "image": "/wp-content/uploads/2024/07/fredrick-tendong-m1g4-dczgcc-unsplash.jpg",
+    "alt": "Joueur portant un casque devant son écran",
+    "topics": [
+      {
+        "title": "Le poste de jeu",
+        "body": "Écran, clavier, casque et câbles occupent déjà une bonne partie du bureau. Quel espace reste disponible à proximité de votre poste pour un appareil et ses accessoires ?"
+      },
+      {
+        "title": "L’équipe",
+        "body": "Dans un espace partagé, le nombre de joueurs et les horaires des sessions comptent. Précisez si le matériel sera installé dans une salle fixe ou déplacé entre plusieurs postes."
+      },
+      {
+        "title": "Les compétitions",
+        "body": "En tournoi, la place dans les bagages et les conditions d’installation varient. Comparez le format en mallette du KK402 PRT aux appareils destinés à rester sur place."
+      }
+    ],
+    "links": []
+  }
+}

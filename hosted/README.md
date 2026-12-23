@@ -1,5 +1,7 @@
 # H2-Evo catalogue and contact review
 
+**Current draft set.** Use the [site build](site/README.md) for the ten pages with shared navigation. The catalogue and sections commands below reproduce the original component previews before the navigation revision. Replacing current drafts with those earlier blocks would remove their menus.
+
 The first review covers four product cards and a contact section in French. It is designed for a separate **draft** at `www.h2-evo.com`. Keep the current homepage, navigation, hero, theme, media, product pages and form settings unchanged. The WPvivid package is a reference sample only.
 
 ## Build and review

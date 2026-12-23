@@ -2,6 +2,17 @@
 
 H2-Evo is the first site in this repository. The project keeps the hosted WordPress review separate from an optional Docker environment for Elementor development. A Git push does not deploy to WordPress.
 
+## Review the assembled site
+
+Start with the [full review workflow](hosted/site/README.md) for the homepage, six service pages and three earlier previews with the shared navigation. Use PowerShell 7.5 or later and PHP 8.3 CLI. The first build downloads the existing public media and review fonts.
+
+```powershell
+.\hosted\Build-Site.ps1
+Start-Process -FilePath .\.local\site\index.html
+```
+
+The commands below still build the earlier standalone components. For the versions with navigation use the generated files inside `.local/site/`.
+
 ## Review the catalogue
 
 Run from the repository root in PowerShell 7.5 or later with PHP 8.3 CLI. The first build needs internet access for product photos and fonts.

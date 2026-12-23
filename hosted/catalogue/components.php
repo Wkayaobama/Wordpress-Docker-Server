@@ -96,19 +96,25 @@ function pageEnd(): void { ?>
 </div>
 <?php }
 
-function catalogue(array $models, array $images, string $form): string {
-    ob_start();
-    pageStart('h2v-catalogue', true); ?>
+function productGrid(array $models, array $images, bool $standalone = false): void {
+    $level = $standalone ? 'h1' : 'h2'; ?>
     <section class="h2v-models" aria-labelledby="h2v-title">
         <div class="h2v-frame">
             <p class="h2v-kicker">Hydrogène moléculaire</p>
-            <h1 id="h2v-title">Nos générateurs</h1>
+            <<?=$level?> id="h2v-title">Nos générateurs</<?=$level?>>
             <ul class="h2v-grid">
                 <?php foreach ($models as $i => $product) { product($product, $images[$i]); } ?>
             </ul>
         </div>
     </section>
-    <?php contact($form);
+<?php }
+
+function catalogue(array $models, array $images, string $form): string {
+    ob_start();
+    pageStart('h2v-catalogue', true);
+    productGrid($models, $images, true);
+    echo '    ';
+    contact($form);
     pageEnd();
     return trim(ob_get_clean());
 }

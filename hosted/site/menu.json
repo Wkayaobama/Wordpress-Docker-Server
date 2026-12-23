@@ -1,0 +1,10 @@
+{
+  "accueil": ["Accueil", "/"],
+  "esthetique": ["Services", "/beauty/"],
+  "sante": ["Santé", "/wellness-2/"],
+  "sport": ["Sport", "/sport-3/"],
+  "wellness": ["Wellness", "/wellness/"],
+  "naturopathie": ["Naturopathie", "/naturopathie/"],
+  "gaming": ["Gaming", "/gaming/"],
+  "contact": ["Contact", "/contact/"]
+}
