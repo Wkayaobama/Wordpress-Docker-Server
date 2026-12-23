@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H2-Evo · Gamme et contact</title>
+<style>
+{{FONTS}}
+{{STYLE}}
+body{margin:0;background:#fff}
+.review{font:500 14px/1.35 Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 14px;background:#e7eaec;color:#293a47;flex-wrap:wrap}
+.review fieldset{appearance:none;border:1px solid #c5cfd4;background:white;border-radius:7px;display:flex;padding:3px;margin:0}
+.review label{cursor:pointer;border-radius:5px;padding:9px 15px;display:flex;gap:8px;align-items:center}
+.review label:has(:checked){background:#132e41;color:#fff}
+.review label:focus-within{outline:2px solid #006882;outline-offset:2px}
+.review input{position:absolute;opacity:0;pointer-events:none}
+.review label::before{content:"";width:11px;height:11px;display:inline-block;border-radius:50%;background:#b39573}
+.review label+label::before{background:#00b8e8}
+body:has(#current:checked) #h2v-catalogue{--ink:#393632;--action:#78552e;--accent:#c5a882;--paper:#f8f6f2;--rule:#e4ddd1;--quiet:#615a54;--on-dark:#e9e2da}
+#h2v-catalogue .h2v-preview-note{font:400 14px/1.5 Roboto,Arial,sans-serif;margin:-10px 0 20px;color:var(--quiet)}
+#h2v-catalogue .h2v-sample button{cursor:not-allowed}
+@media(max-width:600px){.review{font-size:13px;gap:6px}.review label{padding:10px 9px}.review strong{display:none}}
+</style>
+</head><body>
+<aside class="review" aria-label="Comparaison des couleurs">
+<strong>Comparer les couleurs</strong>
+<fieldset aria-label="Palette de l’aperçu">
+<label><input type="radio" id="current" name="palette">Tons actuels</label>
+<label><input type="radio" id="proposed" name="palette" checked>Bleu H₂-Evo</label>
+</fieldset>
+</aside>
+<main>{{CONTENT}}</main>
+</body></html>

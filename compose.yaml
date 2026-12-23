@@ -1,0 +1,78 @@
+name: h2evo
+
+x-wordpress-environment: &wordpress-environment
+  WORDPRESS_DB_HOST: db:3306
+  WORDPRESS_DB_NAME: ${DB_NAME:?Set DB_NAME in .env}
+  WORDPRESS_DB_USER: ${DB_USER:?Set DB_USER in .env}
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+  WORDPRESS_TABLE_PREFIX: wp_
+  WP_ENVIRONMENT_TYPE: local
+  WORDPRESS_CONFIG_EXTRA: |
+    define('WP_AUTO_UPDATE_CORE', false);
+    define('AUTOMATIC_UPDATER_DISABLED', true);
+
+services:
+  db:
+    image: mysql:8.4.13
+    restart: "no"
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:?Set DB_NAME in .env}
+      MYSQL_USER: ${DB_USER:?Set DB_USER in .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$${MYSQL_PASSWORD}\" mysql --protocol=TCP -h 127.0.0.1 -u \"$${MYSQL_USER}\" \"$${MYSQL_DATABASE}\" -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  wp:
+    image: wordpress:7.1.4-php8.3-apache
+    restart: "no"
+    ports:
+      - "127.0.0.1:${WP_PORT:-8092}:80"
+    environment: *wordpress-environment
+    volumes:
+      - wp_data:/var/www/html
+      - ./theme/h2evo-child:/var/www/html/wp-content/themes/h2evo-child:ro
+      - ./config/php.conf.ini:/usr/local/etc/php/conf.d/h2evo.ini:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(is_file('/var/www/html/wp-config.php') && @fsockopen('127.0.0.1', 80) ? 0 : 1);"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  wpcli:
+    image: wordpress:cli-2.12.0-php8.3
+    profiles: [tools]
+    user: "33:33"
+    working_dir: /var/www/html
+    entrypoint: []
+    command: ["sh", "/opt/h2evo/bootstrap.sh"]
+    environment:
+      <<: *wordpress-environment
+      HOME: /tmp
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+      WP_URL: http://127.0.0.1:${WP_PORT:-8092}
+      WP_TITLE: ${WP_TITLE:-H2-Evo}
+      WP_ADMIN_USER: ${WP_ADMIN_USER:?Set WP_ADMIN_USER in .env}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD:?Set WP_ADMIN_PASSWORD in .env}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:-admin@example.test}
+    volumes:
+      - wp_data:/var/www/html
+      - ./theme/h2evo-child:/var/www/html/wp-content/themes/h2evo-child:ro
+      - ./scripts:/opt/h2evo:ro
+    depends_on:
+      wp:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  wp_data:
