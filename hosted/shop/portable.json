@@ -1,0 +1,25 @@
+{
+  "portable": "KK402",
+  "formats": {
+    "KK402": "Mallette portable",
+    "KK401": "Écran en façade",
+    "KK403": "Boîtier argenté à poignée",
+    "KK404": "Façade à lames verticales"
+  },
+  "intro": "Le KK402 PRT est un générateur d’hydrogène moléculaire intégré à une mallette compacte. Sa poignée facilite le transport d’un lieu à l’autre.",
+  "figures": {
+    "Débit de production": "2 L/min",
+    "Tension indiquée": "3 V"
+  },
+  "specs": {
+    "Gaz produit": "Hydrogène moléculaire (H₂)",
+    "Procédé": "Électrolyse de l’eau",
+    "Format": "Compact et modulaire",
+    "Dimensions": "40 × 25 × 36 (unité à confirmer)"
+  },
+  "questions": {
+    "Comment le générateur produit-il l’hydrogène ?": "Un courant électrique décompose l’eau en hydrogène et en oxygène. Le générateur sépare ensuite les deux gaz et purifie l’hydrogène.",
+    "Que prévoir pour un déplacement ?": "Indiquez à notre équipe où vous utiliserez la mallette. Nous pourrons vérifier avec vous le poids à transporter, l’alimentation nécessaire et les accessoires à emporter.",
+    "Quel entretien prévoir ?": "La présentation prévoit des contrôles réguliers et le remplacement des pièces d’usure. Demandez à H₂-Evo le calendrier d’entretien du KK402 PRT."
+  }
+}
