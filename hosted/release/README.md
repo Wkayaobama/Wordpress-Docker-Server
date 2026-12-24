@@ -16,11 +16,21 @@ In [Appearance → Menus](https://www.h2-evo.com/wp-admin/nav-menus.php), open *
 
 The plugin matches these card destinations by menu item ID. Deleting and recreating a link changes its ID. If an item must be replaced, update the mapping in [menu.php](h2evo-navigation/menu.php) to match. The card photographs, titles and descriptions remain page content. Menu labels and ordering follow Nav. Other theme pages using Nav also reflect menu changes.
 
-The parent **Applications** opens the landing page. The arrow opens a separate submenu. Escape closes it. Contact scrolls to the form on the homepage and opens `/contact/` on other pages. Deactivating the plugin leaves the published blocks’ fallback links in place, without the CMS dropdown or card synchronization.
+The parent **Applications** opens the landing page. The arrow opens a separate submenu. Escape closes it. Contact opens the [homepage form](https://www.h2-evo.com/#contact) from every page. Deactivating the plugin leaves the published blocks’ fallback links in place, without the CMS dropdown or card synchronization.
+
+## Contact routing
+
+H2-Evo Navigation 1.2.2 keeps Nav item 2260 in its existing position. The front-end filter clones the menu item and changes the destination to `https://www.h2-evo.com/#contact` for both WordPress and Elementor menus. The homepage uses the short `#contact` fragment. The editor still shows the original page association. The old page (2238) remains accessible by direct link.
+
+The six earlier subpages also have a Contact button stored in each approved block. The plugin changes its exact link during rendering. This preserves the original block hashes. The [shop renderer](../shop/components.php) supplies its two headers and both buttons separately. The homepage section keeps Forminator form 2395.
+
+Run `python -B .\hosted\release\check_contact.py` from the checkout root to inspect the anonymous HTML of all published Pages and Posts. The deployment verified 29 links across 17 pages and 9 posts. Check the actual scroll position on mobile and desktop without submitting the form.
+
+The deployed 1.2.2 archive had SHA-256 `F15A1ADB2CCF2FFDB0004C276CFF298ACF6DBD4FF87AC5D3B5008DB64D5D07B6`. For rollback, restore the saved 1.2.1 ZIP for menu and service routing. Restore the appropriate revisions of pages 2567 and 2565 separately if reverting shop links or copy. Do not run the seven-page release action for this update.
 
 ## Header logo and homepage recovery
 
-H2-Evo Navigation 1.2.1 serves the [original 134 × 167 PNG](https://www.h2-evo.com/wp-content/uploads/2024/07/Picture3.png) on all seven pages. [menu.php](h2evo-navigation/menu.php) replaces the original SVG once inside the labelled home link. The wordmark stays in place. [menu.css](h2evo-navigation/menu.css) displays the logo at 36 px wide on phones or 44 px on desktop. The existing 72/84 px header heights and intrinsic image ratio are preserved.
+H2-Evo Navigation 1.2.2 serves the [original 134 × 167 PNG](https://www.h2-evo.com/wp-content/uploads/2024/07/Picture3.png) on all seven pages. [menu.php](h2evo-navigation/menu.php) replaces the original SVG once inside the labelled home link. The wordmark stays in place. [menu.css](h2evo-navigation/menu.css) displays the logo at 36 px wide on phones or 44 px on desktop. The existing 72/84 px header heights and intrinsic image ratio are preserved.
 
 Use the WordPress block editor for these seven pages. The Custom HTML block is the source for the page design. Opening an older document in Elementor can re-enable its builder mode and reveal the previous website. Compare both the saved content and the anonymous response before assuming a design was lost.
 

@@ -8,9 +8,10 @@ from bs4 import BeautifulSoup
 BASE = 'https://www.h2-evo.com'
 SHOP = '/boutique/'
 PORTABLE = '/generateur-portable-kk402-prt/'
-CONTACT = '/contact/'
+CONTACT = '/#contact'
+LEGACY_CONTACT = '/contact/'
 PAGES = {
-    SHOP: 2567, PORTABLE: 2565, CONTACT: 2238, '/': 6,
+    SHOP: 2567, PORTABLE: 2565, LEGACY_CONTACT: 2238, '/': 6,
     '/wellness-2/': 777, '/applications/': 2528, '/naturopathie/': 2352,
     '/wellness/': 928, '/sport-3/': 872, '/gaming/': 2332,
 }
@@ -33,7 +34,7 @@ def check_navigation(page, path):
     top = nav.select('.h2v-entry > a[href]')
     require(len(top) >= 2, 'missing primary links')
     for link, label, target in [(top[-2], 'Boutique', SHOP),
-                                (top[-1], 'Contact', '/#contact' if path == '/' else CONTACT)]:
+                                (top[-1], 'Contact', CONTACT)]:
         matches = [a for a in nav.select('a[href]')
                    if a.get_text(strip=True) == label or urljoin(BASE + path, a['href']) == BASE + target]
         require(len(matches) == 1 and matches[0] is link and link.get_text(strip=True) == label
@@ -61,11 +62,16 @@ def check_photos(page, gallery):
 def check_markup(page, path):
     require(page.body and f'page-id-{PAGES[path]}' in page.body.get('class', []), 'wrong page ID')
     require(not page.select('#wpadminbar'), 'signed-in HTML')
-    if path == CONTACT:
+    for link in page.select('a[href]'):
+        require(urljoin(BASE + path,link['href']).rstrip('/') != (BASE + LEGACY_CONTACT).rstrip('/'),
+                'legacy Contact destination')
+    if path == LEGACY_CONTACT:
         one(page, 'form#forminator-module-2395')
         return
     check_navigation(page, path)
     if path == SHOP:
+        require('électrodes sans titane' in one(page,'.shop-topics').get_text(), 'electrode description missing')
+        one(page, '.shop-topics a[href*="10.3389/fnut.2024.1328705"]')
         lead = one(page, '.shop-context .shop-line strong')
         require('don de la science' in lead.get_text(), 'introductory line missing')
         require(len(page.select('.shop-topics li')) == 4 and lead.find_next('ul',class_='h2v-grid'),
@@ -83,6 +89,7 @@ def check_markup(page, path):
             product_links.append(link)
     require(len(product_links) == int(path == SHOP), 'only Boutique should link once to the product')
     if path in (SHOP, PORTABLE):
+        require(not page.select('#h2v-shop a[href*="/contact/"]'), 'outdated Contact URL')
         main = one(page, '#h2v-shop main')
         one(main, 'h1')
         check_photos(main, path == SHOP)
@@ -93,6 +100,7 @@ def check_markup(page, path):
             require(urljoin(BASE + path, one(main, '.shop-help a[href]')['href']) == BASE + CONTACT,
                     'wrong shop contact link')
         else:
+            require('Sans titane' in one(main,'.shop-table').get_text(), 'electrode specification missing')
             for selector, dest in [('a.shop-back[href]', SHOP), ('a.shop-buy[href]', CONTACT)]:
                 require(urljoin(BASE + path, one(main, selector)['href']) == BASE + dest,
                         f'wrong destination for {selector}')

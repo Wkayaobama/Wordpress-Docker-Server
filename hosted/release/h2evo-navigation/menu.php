@@ -8,6 +8,8 @@ const PAGE_PATHS = [
     2352 => '/naturopathie/', 928 => '/wellness/', 872 => '/sport-3/', 2332 => '/gaming/',
 ];
 
+const CONTACT_URL = 'https://www.h2-evo.com/#contact';
+
 // Preserve the accessible home link and wordmark. Only replace its original inline icon.
 function brand_logo(string $content): string {
     return preg_replace_callback(
@@ -28,11 +30,25 @@ function menu_path(string $url): string {
     return substr($path, 0, 1) === '/' ? rtrim($path, '/').'/' : '';
 }
 
-function link_attributes($item, int $page_id): string {
-    $url = $item->url;
-    if ($page_id === 6 && menu_path($url) === '/contact/' && strpbrk($url, '?#') === false) {
-        $url = '#contact';
+function is_contact_url(string $url): bool {
+    return $url === CONTACT_URL || (menu_path($url) === '/contact/' && strpbrk($url, '?#') === false);
+}
+
+// The theme and Elementor menus also read Nav. Keep the saved page item and its position.
+function contact_menu_items($items) {
+    if (!is_array($items) || is_admin() || (defined('REST_REQUEST') && REST_REQUEST)) { return $items; }
+    foreach ($items as $key => $item) {
+        if ((int) ($item->ID ?? 0) === 2260 && is_contact_url((string) ($item->url ?? ''))) {
+            $items[$key] = clone $item;
+            $items[$key]->url = CONTACT_URL;
+        }
     }
+    return $items;
+}
+add_filter('wp_get_nav_menu_items', __NAMESPACE__.'\\contact_menu_items', 20);
+
+function link_attributes($item, int $page_id): string {
+    $url = is_contact_url($item->url) ? ($page_id === 6 ? '#contact' : CONTACT_URL) : $item->url;
     $attributes = ' href="'.esc_url($url).'"';
     $rel = trim((string) ($item->xfn ?? ''));
     if (($item->target ?? '') === '_blank') {
@@ -57,7 +73,8 @@ function render_menu(array $items, int $page_id): string {
     $html = '<nav class="h2v-nav h2v-cms" id="h2v-navigation" aria-label="Navigation principale">';
     foreach ($groups[0] as $item) {
         $children = $groups[(int) $item->ID] ?? [];
-        $path = menu_path($item->url);
+        // A homepage fragment must not give Contact the current-page state of Accueil.
+        $path = is_contact_url($item->url) ? '/contact/' : menu_path($item->url);
         $active = $path === $current ? ' aria-current="page"' : '';
         $submenu = '';
         foreach ($children as $child) {
@@ -83,6 +100,10 @@ function render_menu(array $items, int $page_id): string {
 function integrate_menu(string $content, array $items, int $page_id): string {
     if (strpos($content, '<div id="h2v-') === false || strpos($content, 'id="h2v-navigation"') === false) {
         return $content;
+    }
+    if (isset(PAGE_PATHS[$page_id]) && $page_id !== 6) {
+        $content = str_replace('<a class="h2v-action" href="https://www.h2-evo.com/contact/"',
+            '<a class="h2v-action" href="'.CONTACT_URL.'"', $content);
     }
     $nav = render_menu($items, $page_id);
     if (!$nav) {

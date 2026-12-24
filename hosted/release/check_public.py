@@ -53,8 +53,12 @@ def check_page(key):
                     if not e.find_parent(class_='h2v-form')]
         assert texts(live) == texts(approved), (key, selector)
     header = public_links(approved, '.h2v-nav > a')
+    header[-1] = ('Contact', BASE + '/#contact')
     header.insert(-1, ('Boutique', BASE + '/boutique/'))
     assert public_links(live, '.h2v-entry > a') == header, (key, 'header')
+    assert not live.select('a[href*="/contact/"]'), (key, 'legacy contact')
+    contact_links = [url for _, url in public_links(live, 'a.h2v-action') if url == BASE + '/#contact']
+    assert len(contact_links) == (2 if key == 'accueil' else 1), (key,'contact buttons')
     expected_children = [(name, BASE + PAGES[name.lower()][1]) for name in CHILDREN]
     assert public_links(live, '.h2v-submenu a') == expected_children, (key, 'submenu')
     assert len(live.select('.h2v-nav [aria-current="page"]')) == 1, (key, 'current link')

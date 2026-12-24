@@ -14,6 +14,8 @@
 #h2v-shop .shop-topics h2 { display:flex; gap:9px; align-items:baseline; font:600 16px/1.4 var(--sans); letter-spacing:-.015em; text-wrap:initial }
 #h2v-shop .shop-topics span { font:600 13px/1 var(--sans); color:var(--action); font-variant-numeric:tabular-nums }
 #h2v-shop .shop-topics p { margin-top:7px; color:var(--quiet); font:400 15px/1.52 var(--sans) }
+#h2v-shop .shop-topics p a { color:var(--action); text-decoration:underline; text-underline-offset:3px }
+#h2v-shop .shop-topics p a:hover { color:var(--ink) }
 #h2v-shop .shop-context + .h2v-grid { margin-top:28px }
 @media (max-width:1023px) {
   #h2v-shop .shop-topics { grid-template-columns:repeat(2,minmax(0,1fr)) }

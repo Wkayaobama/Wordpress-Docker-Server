@@ -15,12 +15,16 @@ PHP = r"""
 define('ABSPATH', __DIR__);
 function add_action(...$args) {}
 function add_filter(...$args) {}
+function is_admin() { return false; }
 function esc_url($url) { return htmlspecialchars($url); }
 function esc_html($title) { return htmlspecialchars($title); }
 function esc_attr($value) { return htmlspecialchars($value); }
 require 'menu.php';
 require 'previews.php';
 [$id,$items,$html]=json_decode(stream_get_contents(STDIN),false,512,JSON_THROW_ON_ERROR);
+$saved=end($items);
+$items=\H2Evo\Navigation\contact_menu_items($items);
+if ($saved->url!=='/contact/' || end($items)->url!==\H2Evo\Navigation\CONTACT_URL) { exit(2); }
 $branded=\H2Evo\Navigation\brand_logo($html);
 if ($branded===$html || \H2Evo\Navigation\brand_logo($branded)!==$branded) { exit(1); }
 echo \H2Evo\Navigation\integrate_menu(\H2Evo\Navigation\machine_previews($branded),$items,$id);
@@ -34,6 +38,10 @@ def transform(php, key, file):
     parent = next(item['ID'] for item in items if item['url'] == '/applications/')
     for i, (title, url) in zip((1704,1702,2371), data['applications'][2].values(), strict=True):
         items.append(dict(ID=i, menu_item_parent=parent, title=title, url=url))
+    contact = next(item for item in items if item['url'] == '/contact/')
+    items.remove(contact)
+    contact['ID'] = 2260
+    items.extend([dict(ID=2573, menu_item_parent=0, title='Boutique', url='/boutique/'), contact])
     record = [PAGES[key], items, file.read_text(encoding='utf8')]
     return subprocess.run([php, '-n', '-r', PHP], cwd=SRC, input=json.dumps(record).encode(),
                           capture_output=True, check=True).stdout.decode('utf8')
@@ -46,6 +54,9 @@ def main(php, image):
         browser = pw.chromium.launch(channel='chrome')
         for key in PAGES:
             block = transform(php, key, ROOT/'.local/production'/f'{key}.wp.html')
+            dest = '#contact' if key == 'accueil' else 'https://www.h2-evo.com/#contact'
+            assert block.count('href="'+dest+'"') == (3 if key == 'accueil' else 2)
+            assert 'href="https://www.h2-evo.com/contact/"' not in block
             assert block.count('class="h2v-logo"') == 1 and LOGO in block and 'h2v-cms' in block
             local = source/f'header-{key}.html'
             local.write_text(transform(php, key, source/f'{key}.html'), encoding='utf8')
@@ -55,6 +66,8 @@ def main(php, image):
             page.add_style_tag(path=SRC/'menu.css')
             page.add_script_tag(path=SRC/'menu.js')
             page.evaluate('document.fonts.ready')
+            assert page.locator('.h2v-cta > a').get_attribute('href') == dest
+            assert page.locator('nav [aria-current="page"]').count() == 1
             brand = page.locator('.h2v-brand')
             assert brand.get_attribute('href') == 'https://www.h2-evo.com/'
             assert brand.get_attribute('aria-label') == 'H2-Evo, accueil'

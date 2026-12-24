@@ -14,11 +14,12 @@
   "specs": {
     "Gaz produit": "Hydrogène moléculaire (H₂)",
     "Procédé": "Électrolyse de l’eau",
+    "Électrodes": "Sans titane",
     "Format": "Compact et modulaire",
     "Dimensions": "40 × 25 × 36 (unité à confirmer)"
   },
   "questions": {
-    "Comment le générateur produit-il l’hydrogène ?": "Un courant électrique décompose l’eau en hydrogène et en oxygène. Le générateur sépare ensuite les deux gaz et purifie l’hydrogène.",
+    "Comment le générateur produit-il l’hydrogène ?": "Le courant électrique décompose l’eau en hydrogène et en oxygène. Le débit indique le volume de gaz produit par minute. La pureté s’exprime en pourcentage d’hydrogène dans le gaz obtenu.",
     "Que prévoir pour un déplacement ?": "Indiquez à notre équipe où vous utiliserez la mallette. Nous pourrons vérifier avec vous le poids à transporter, l’alimentation nécessaire et les accessoires à emporter.",
     "Quel entretien prévoir ?": "La présentation prévoit des contrôles réguliers et le remplacement des pièces d’usure. Demandez à H₂-Evo le calendrier d’entretien du KK402 PRT."
   }

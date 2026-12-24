@@ -4,6 +4,9 @@ namespace H2Evo\Catalogue;
 
 require_once __DIR__.'/../site/components.php';
 
+const SHOP_CONTACT = ORIGIN.'/#contact';
+const ANTIOXIDANT_STUDY = 'https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2024.1328705/full';
+
 // The live navigation plugin only serves the seven released page IDs.
 // Render its menu structure from the reviewed paths. Never import old product links.
 function shopHeader(array $menu, string $page, bool $local): void {
@@ -19,7 +22,11 @@ function shopHeader(array $menu, string $page, bool $local): void {
             <?php foreach ($menu as $key=>$item):
                 [$name,$path] = $item;
                 $current = $key==='boutique' ? ($page==='boutique'?'page':'location') : '';
-                $href = $key==='boutique' && $local ? 'boutique.html' : localLink($path);
+                $href = match ($key) {
+                    'contact' => SHOP_CONTACT,
+                    'boutique' => $local ? 'boutique.html' : localLink($path),
+                    default => localLink($path),
+                };
                 $sub = $item[2] ?? []; ?>
                 <div class="h2v-entry<?=$sub?' h2v-parent':($key==='contact'?' h2v-cta':'')?>">
                     <a href="<?=$href?>"<?=$current?' aria-current="'.$current.'"':''?>><?=esc($name)?></a>
@@ -69,7 +76,7 @@ function shopIntroduction(array $intro): void { ?>
         <?php foreach ($intro['topics'] as $index=>$topic): ?>
             <li>
                 <h2><span aria-hidden="true"><?=sprintf('%02d',$index+1)?></span><?=esc($topic['title'])?></h2>
-                <p><?=esc($topic['text'])?></p>
+                <p><?php if (isset($topic['study'])): ?><a href="<?=esc(ANTIOXIDANT_STUDY)?>"><?=esc($topic['study'])?></a> <?php endif; ?><?=esc($topic['text'])?></p>
             </li>
         <?php endforeach; ?>
         </ol>
@@ -104,7 +111,7 @@ function shopGallery(array $models, array $copy, string $productUrl, bool $local
                 <h2 id="shop-choose">Quel modèle choisir&nbsp;?</h2>
                 <p>Décrivez-nous votre usage et l’espace dont vous disposez.</p>
             </div>
-            <a class="h2v-jump" href="<?=localLink('/contact/')?>">Nous contacter <?=icon('arrow')?></a>
+            <a class="h2v-jump" href="<?=SHOP_CONTACT?>">Nous contacter <?=icon('arrow')?></a>
         </section>
     </main>
 <?php }
@@ -124,7 +131,7 @@ function shopDetail(array $model, array $copy, string $galleryUrl, bool $local):
                         <div><dt><?=esc($name)?></dt><dd><?=esc($value)?></dd></div>
                         <?php endforeach; ?>
                     </dl>
-                    <a class="h2v-jump shop-buy" href="<?=localLink('/contact/')?>">Acheter maintenant <?=icon('arrow')?></a>
+                    <a class="h2v-jump shop-buy" href="<?=SHOP_CONTACT?>">Acheter maintenant <?=icon('arrow')?></a>
                     <p class="shop-note">Contactez H₂-Evo pour connaître le prix et la disponibilité.</p>
                 </div>
             </section>

@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2] / '.local/shop'
-CONTACT = 'https://www.h2-evo.com/contact/'
+CONTACT = 'https://www.h2-evo.com/#contact'
 
 
 def check_export(name, others):
@@ -24,6 +24,13 @@ def check_export(name, others):
     assert len(nav)==6 and nav[-2]['href']=='https://www.h2-evo.com/boutique/' and nav[-1]['href']==CONTACT
     assert nav[-2]['aria-current']==('page' if name=='boutique' else 'location')
     assert len(doc.select('.shop-topics li'))==(4 if name=='boutique' else 0)
+    assert [a['href'] for a in doc.select('main a.h2v-jump')] == [CONTACT]
+    assert not doc.select('a[href*="/contact/"]')
+    if name == 'boutique':
+        assert len(doc.select('.shop-topics a[href*="10.3389/fnut.2024.1328705"]')) == 1
+        assert 'électrodes sans titane' in doc.select_one('.shop-topics').get_text()
+    else:
+        assert 'Sans titane' in doc.select_one('.shop-table').get_text()
 
 
 def test_zoom(page, button):

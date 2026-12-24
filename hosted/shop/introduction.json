@@ -2,20 +2,21 @@
   "headline": "L’eau hydrogénée, un don de la science.",
   "topics": [
     {
-      "title": "Produire durablement",
-      "text": "L’électrolyse de l’eau produit de l’hydrogène. Son empreinte carbone dépend notamment de la source d’électricité."
+      "title": "L’électrolyse fait la différence",
+      "text": "Nos générateurs utilisent des électrodes sans titane. Sous l’effet du courant électrique, l’eau se décompose en hydrogène et en oxygène."
     },
     {
-      "title": "Étudier l’inhalation",
-      "text": "Des essais cliniques explorent les effets de l’inhalation d’hydrogène moléculaire (H₂) sur le stress oxydatif."
+      "title": "La pureté de l’hydrogène",
+      "text": "La séparation des gaz joue un rôle clé. Pour connaître la pureté de l’hydrogène, on mesure le pourcentage de H₂ à la sortie du générateur."
     },
     {
-      "title": "Enrichir l’eau en H₂",
-      "text": "L’eau hydrogénée contient du H₂ dissous dans de l’eau potable. Ses effets antioxydants et anti-inflammatoires restent à confirmer."
+      "title": "Dans l’eau ou par inhalation",
+      "text": "On obtient de l’eau hydrogénée en dissolvant du H₂ dans de l’eau potable. Pour l’inhalation, le H₂ fait partie d’un mélange gazeux."
     },
     {
-      "title": "Recherche et développement",
-      "text": "Les chercheurs développent des électrolyseurs qui consomment moins d’énergie pour produire la même quantité d’hydrogène."
+      "title": "Un effet antioxydant mesuré",
+      "study": "Une synthèse de six études",
+      "text": "a mis en évidence un potentiel antioxydant plus élevé après l’effort avec le H₂ qu’avec un placebo."
     }
   ]
 }
